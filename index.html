@@ -497,6 +497,12 @@
   .view-toggle{display:flex;gap:4px;margin-bottom:10px;}
   .view-toggle button{flex:1;font-size:11px;padding:5px;border:1px solid #ccc;background:#f6f6f6;cursor:pointer;font-family:inherit;border-radius:3px;}
   .view-toggle button.active{background:var(--black);color:var(--gold);border-color:var(--black);}
+  .pb-panel{margin-top:14px;border:1px solid var(--gold);border-radius:6px;padding:12px;background:#fffdf6;}
+  .pb-panel h4{margin:0 0 8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+  .pb-next{font-size:13px;margin:8px 0;}
+  .pb-list{margin:6px 0 0;padding-left:18px;font-size:12px;color:#333;}
+  .pb-opp{font-size:12px;margin:4px 0;padding:6px 8px;background:#f6f1e3;border-radius:4px;}
+  .pb-opp b{color:#000;}
   .tpl-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
   .tpl-row button{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid #ccc;background:#f6f6f6;cursor:pointer;font-family:inherit;}
   .tpl-row button.active{background:var(--black);color:var(--gold);border-color:var(--black);}
@@ -846,6 +852,12 @@
         </table>
       </div>
     </div>
+    <div class="panel" id="playbookAdmin" style="display:none;margin-top:18px;">
+      <h3 class="panel-title">Sales Playbook (Admin)</h3>
+      <p style="font-size:12px;color:#555;margin:0 0 8px;">Stored privately in Firestore, never in the public site files. Drives stages, follow-up cadence, email/text templates and opportunities. <span id="pb_status"></span></p>
+      <textarea id="pb_json" style="min-height:320px;font-family:monospace;font-size:12px;" placeholder="Paste gfi-playbook.json here"></textarea>
+      <button class="btn" onclick="savePlaybook(this)">Save Playbook</button>
+    </div>
   </section>
 
 </main>
@@ -1115,6 +1127,13 @@ function attachListeners(){
   bindCollection('appointments','appointments');
   bindCollection('messages','messages');
   bindCollection('tasks','tasks',[['assignee', uid]]);
+  unsubscribers.push(db.collection('playbook').doc('main').onSnapshot(d=>{
+    try{ state.playbook = d.exists ? JSON.parse(d.data().json) : null; }catch(e){ state.playbook = null; console.warn('Playbook JSON invalid', e); }
+    onDataChanged();
+    if(document.getElementById('contactOverlay').classList.contains('active')){
+      const id = document.getElementById('contactOverlay').dataset.contactId; if(id) renderContactCard(id, false);
+    }
+  }, err=>console.warn('Playbook not readable:', err.message)));
 
   if(isAdmin){
     const unsub = db.collection('users').onSnapshot(snap=>{
@@ -1559,6 +1578,7 @@ function renderContactCard(id, editMode){
         </div>
         <div><label>Occupation</label><input type="text" id="ce_occupation" value="${escapeHtml(c.occupation)}"></div>
         <div><label>Children</label><input type="text" id="ce_children" value="${escapeHtml(c.children)}"></div>
+        <div><label>Products Owned (comma list)</label><input type="text" id="ce_products" value="${escapeHtml(c.products||'')}" placeholder="IUL, Term LB"></div>
         <div><label>Age</label><input type="text" id="ce_age" value="${escapeHtml(c.age)}"></div>
         <div><label>D.O.B.</label><input type="date" id="ce_dob" value="${escapeHtml(c.dob)}" oninput="const a=calcAgeFromDob(this.value); if(a!=='') document.getElementById('ce_age').value=a;"></div>
         <div><label>Time Zone</label>
@@ -1607,6 +1627,7 @@ function renderContactCard(id, editMode){
       <button class="btn small" onclick="openEmail('${c.id}')">✉ Email ${escapeHtml((c.name||'').split(' ')[0])}</button>
       ${c.phone?`<a class="btn secondary small" style="text-decoration:none;" href="tel:${(c.phone||'').replace(/[^\d+]/g,'')}">☎ Call</a><a class="btn secondary small" style="text-decoration:none;" href="sms:${(c.phone||'').replace(/[^\d+]/g,'')}">💬 Text</a>`:''}
     </div>
+    ${renderPlaybookPanel(c)}
     ${lastTouch.hours>=72 ? `<div class="glance-item" style="border:1px solid #7a1f1f;border-radius:4px;padding:8px 10px;margin-top:10px;"><span class="tag overdue">Going Cold</span> Last touch ${lastTouch.label} ago via ${escapeHtml(lastTouch.channel)}.</div>` : ''}
     ${nextReminder ? `<div class="glance-item" style="border:1px solid var(--gold);border-radius:4px;padding:8px 10px;margin-top:10px;background:#fffaf0;">
       <span class="tag agenda">🔔 Next Follow-Up</span> ${formatDueDisplay(nextReminder)}
@@ -1654,6 +1675,7 @@ async function saveContactEdits(id, btn){
     housing: document.getElementById('ce_housing').value,
     occupation: document.getElementById('ce_occupation').value.trim(),
     children: document.getElementById('ce_children').value.trim(),
+    products: (document.getElementById('ce_products')?.value || '').trim(),
     age: dob ? (calcAgeFromDob(dob) || typedAge) : typedAge,
     dob: dob,
     timezone: document.getElementById('ce_timezone').value,
@@ -1875,6 +1897,7 @@ function renderTasks(){
 
 /* ============ TEAM PANEL (admin only — members see a note instead) ============ */
 function renderTeam(){
+  renderPlaybookEditor();
   const tbody = document.getElementById('teamTableBody');
   if(!state.currentUser) return;
   if(state.currentUser.role !== 'admin'){
@@ -2061,6 +2084,7 @@ function heatFor(c, msgs, appts, tasks){
   const recent = my.filter(m=> Date.now()-new Date(m.ts).getTime() < 14*864e5).length;
   if(recent){ score += Math.min(recent*5, 20); if(recent>2) why.push(recent+' touches/14d'); }
   if(my.some(m=>m.agenda) || open.some(t=>t.agenda)){ score += 15; why.push('★ Agenda'); }
+  const st = pbStage(c); if(st && st.heat){ score += st.heat; why.push('◆ '+st.label); }
   score = Math.min(score, 100);
   let lane = score>=50 ? 'hot' : score>=20 ? 'warm' : (age.hours>=72 ? 'cool' : null);
   return {c, score, why, lane, age};
@@ -2105,37 +2129,151 @@ function renderHotBoard(){
     : '<div class="empty-note" style="color:#888;">Nothing here yet — log a touch or book an appointment.</div>';
 }
 
+/* ============ PLAYBOOK (GFI process, stored in Firestore) ============ */
+function pbStages(){ return (state.playbook && state.playbook.stages) || []; }
+function pbStage(c){ return pbStages().find(s=>s.id===c.stage) || null; }
+function contactAgeNum(c){
+  if(c.dob){ const a = calcAgeFromDob(c.dob); if(a) return parseInt(a,10); }
+  const m = String(c.age||'').match(/\d+/); return m ? parseInt(m[0],10) : null;
+}
+function productList(c){ return String(c.products||'').split(',').map(x=>x.trim()).filter(Boolean); }
+function pbMatch(cond, c){
+  if(!cond) return true;
+  if(cond.anyOf) return cond.anyOf.some(x=>pbMatch(x, c));
+  const age = contactAgeNum(c);
+  if('childrenPresent' in cond){ const has = !!String(c.children||'').trim() && !/^(0|no|none|n\/a)$/i.test(String(c.children).trim()); if(has!==cond.childrenPresent) return false; }
+  if(cond.housing && c.housing!==cond.housing) return false;
+  if(cond.marital && c.marital!==cond.marital) return false;
+  if(cond.ageMin!=null && (age==null || age<cond.ageMin)) return false;
+  if(cond.ageMax!=null && (age==null || age>cond.ageMax)) return false;
+  if(cond.stageIn && !cond.stageIn.includes(c.stage)) return false;
+  if(cond.productsLessThan!=null && productList(c).length>=cond.productsLessThan) return false;
+  return true;
+}
+function pbOpportunities(c){
+  if(!state.playbook) return [];
+  const owned = productList(c).map(x=>x.toLowerCase());
+  return (state.playbook.opportunities||[]).filter(o=>pbMatch(o.if, c) && !owned.some(p=>o.product.toLowerCase().includes(p)));
+}
+function nextApptFor(c){
+  const today = new Date(); today.setHours(0,0,0,0);
+  return scopedAppointments().filter(a=>a.client && a.client.toLowerCase()===(c.name||'').toLowerCase() && a.date && new Date(a.date)>=today)
+    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+}
+function fillTpl(str, c){
+  const appt = nextApptFor(c);
+  return String(str||'').replace(/\{first\}/g, (c.name||'').split(' ')[0])
+    .replace(/\{appt\}/g, appt ? 'on '+appt.date+(appt.time?' at '+appt.time:'') : 'soon')
+    .replace(/\{zoom\}/g, (state.playbook && state.playbook.zoom) || '');
+}
+function renderPlaybookPanel(c){
+  if(!state.playbook) return '';
+  const st = pbStage(c), opps = pbOpportunities(c);
+  const tel = (c.phone||'').replace(/[^\d+]/g,'');
+  const txt = st && st.text && state.playbook.templates[st.text];
+  return `<div class="pb-panel">
+    <h4>Pipeline Stage</h4>
+    <select onchange="setStage('${c.id}', this.value, this)">
+      <option value="">— Not set —</option>
+      ${pbStages().map(s=>`<option value="${s.id}" ${c.stage===s.id?'selected':''}>${escapeHtml(s.label)}</option>`).join('')}
+    </select>
+    ${st ? `<div class="pb-next"><b>Next:</b> ${escapeHtml(st.nextAction||'')}</div>
+      ${st.checklist && st.checklist.length ? `<ul class="pb-list">${st.checklist.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        ${st.email ? `<button class="btn small" onclick="openEmail('${c.id}','${st.email}')">✉ Stage Email</button>` : ''}
+        ${txt && tel ? `<a class="btn secondary small" style="text-decoration:none;" href="sms:${tel}?&body=${encodeURIComponent(fillTpl(txt.body, c))}" onclick="quickTouch(${JSON.stringify(c.name).replace(/"/g,'&quot;')},'Text')">💬 Stage Text</a>` : ''}
+      </div>` : ''}
+    ${opps.length ? `<h4 style="margin-top:12px;">Opportunities</h4>${opps.map(o=>`<div class="pb-opp"><b>${escapeHtml(o.product)}</b> — ${escapeHtml(o.why)}</div>`).join('')}` : ''}
+  </div>`;
+}
+async function setStage(contactId, stageId, sel){
+  const c = state.contacts.find(x=>x.id===contactId); if(!c) return;
+  const st = pbStages().find(s=>s.id===stageId);
+  const owner = effectiveOwner();
+  if(sel) sel.disabled = true;
+  try{
+    const jobs = [db.collection('contacts').doc(contactId).update({stage: stageId || '', stageAt: new Date().toISOString()})];
+    (st && st.followUpDays || []).forEach(n=>{
+      const d = new Date(Date.now()+n*864e5);
+      const due = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      jobs.push(db.collection('tasks').add({
+        title: st.label+' (day '+n+'): '+c.name, assignee: owner.uid, assigneeName: owner.name,
+        priority: st.heat>=30 ? 'High' : 'Medium', category:'Keep/Other', contactName: c.name, due, dueTime:'', dueTimezone:'PST',
+        agenda: st.heat>=30, done:false, isReminder:true, ownerId: owner.uid, ownerName: owner.name
+      }));
+    });
+    await Promise.all(jobs);
+  }catch(err){ alert('Could not update stage: ' + err.message); }
+  if(sel) sel.disabled = false;
+}
+/* Admin playbook editor */
+function renderPlaybookEditor(){
+  const box = document.getElementById('playbookAdmin'); if(!box) return;
+  const isAdmin = state.currentUser && state.currentUser.role==='admin';
+  box.style.display = isAdmin ? '' : 'none';
+  const ta = document.getElementById('pb_json');
+  if(isAdmin && ta && !ta.value && state.playbook) ta.value = JSON.stringify(state.playbook, null, 2);
+  const st = document.getElementById('pb_status');
+  if(st) st.textContent = state.playbook ? ('Loaded: v'+(state.playbook.version||'?')+' · '+pbStages().length+' stages · '+Object.keys(state.playbook.templates||{}).length+' templates') : 'No playbook saved yet.';
+}
+async function savePlaybook(btn){
+  const raw = document.getElementById('pb_json').value;
+  let obj;
+  try{ obj = JSON.parse(raw); }catch(e){ alert('Invalid JSON: ' + e.message); return; }
+  if(!Array.isArray(obj.stages) || !obj.templates){ alert('Playbook needs "stages" (array) and "templates" (object).'); return; }
+  const missing = [];
+  obj.stages.forEach(s=>['email','text'].forEach(k=>{ if(s[k] && !obj.templates[s[k]]) missing.push(s.id+'.'+k+' → '+s[k]); }));
+  if(missing.length){ alert('Stages point to templates that do not exist:\n' + missing.join('\n')); return; }
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try{
+    await db.collection('playbook').doc('main').set({ json: JSON.stringify(obj), updatedAt: new Date().toISOString(), updatedBy: state.currentUser.email || state.currentUser.uid });
+    btn.textContent = 'Saved ✓';
+  }catch(err){ alert('Save failed: ' + err.message + '\n\nCheck the Firestore rule for /playbook.'); btn.textContent = 'Save Playbook'; }
+  btn.disabled = false;
+}
+
 /* ============ DIRECT EMAIL ============ */
 const SEND_AS = 'heritage.protection316@gmail.com';  // Gmail account outreach is sent from
 const EMAIL_SIG = '\n\nAaron Duchane Sr.\n360 Degree Specialist | Heritage Protection Solutions\nLicensed in CA & NV';
 const EMAIL_TEMPLATES = {
   'Follow-Up': {s:'Following up, {first}', b:'Hi {first},\n\nWanted to circle back on our last conversation. Do you have 15 minutes this week to finish what we started? I can work around your schedule.'},
   'Re-Engage': {s:'Still on your list, {first}?', b:'Hi {first},\n\nIt\'s been a little while — I know life gets busy. Most families I work with say protecting their income and home is "on the list." If that\'s you, let\'s knock out a quick 15-minute review. What day works?'},
-  'Appt Confirm': {s:'Confirming our appointment', b:'Hi {first},\n\nLooking forward to our meeting{appt}. Reply here if anything changes and I\'ll adjust.'},
+  'Appt Confirm': {s:'Confirming our appointment', b:'Hi {first},\n\nLooking forward to our meeting {appt}. Reply here if anything changes and I\'ll adjust.'},
   'Intro': {s:'Quick intro — Aaron Duchane', b:'Hi {first},\n\nGreat connecting. I help families protect their income, mortgage, and retirement — and set up estate plans so nothing falls through the cracks. Open to a short call to see if any of it fits?'},
   'Blank': {s:'', b:''}
 };
 let emailCtx = null;
-function openEmail(contactId){
+function emailTemplates(){
+  if(state.playbook && state.playbook.templates){
+    const out = {};
+    Object.entries(state.playbook.templates).forEach(([k,t])=>{ if((t.channel||'email')==='email') out[k] = {label:t.label||k, s:t.subject||'', b:t.body||''}; });
+    out.Blank = {label:'Blank', s:'', b:''};
+    return out;
+  }
+  const out = {}; Object.entries(EMAIL_TEMPLATES).forEach(([k,t])=>out[k]={label:k, s:t.s, b:t.b}); return out;
+}
+function emailSig(){ return (state.playbook && state.playbook.signature) || EMAIL_SIG; }
+function openEmail(contactId, tplKey){
   const c = state.contacts.find(x=>x.id===contactId);
   if(!c) return;
   emailCtx = c;
   document.getElementById('emailTitle').textContent = 'Email — ' + c.name;
   document.getElementById('em_to').value = c.email || '';
-  document.getElementById('tplRow').innerHTML = Object.keys(EMAIL_TEMPLATES).map(k=>`<button data-t="${k}" onclick="applyTemplate('${k}')">${k}</button>`).join('');
-  const age = lastMessageAge(c);
-  applyTemplate(age.hours>=72 ? 'Re-Engage' : age.hours<0 ? 'Intro' : 'Follow-Up');
+  const T = emailTemplates();
+  document.getElementById('tplRow').innerHTML = Object.entries(T).map(([k,t])=>`<button data-t="${k}" onclick="applyTemplate('${k}')">${escapeHtml(t.label)}</button>`).join('');
+  const st = pbStage(c), age = lastMessageAge(c);
+  const pick = (tplKey && T[tplKey]) ? tplKey
+    : (st && st.email && T[st.email]) ? st.email
+    : state.playbook ? (age.hours>=72 && T.reengage ? 'reengage' : Object.keys(T)[0])
+    : (age.hours>=72 ? 'Re-Engage' : age.hours<0 ? 'Intro' : 'Follow-Up');
+  applyTemplate(pick);
   document.getElementById('emailOverlay').classList.add('active');
 }
 function applyTemplate(k){
-  const c = emailCtx, t = EMAIL_TEMPLATES[k];
-  const first = (c.name||'').split(' ')[0];
-  const today = new Date(); today.setHours(0,0,0,0);
-  const appt = scopedAppointments().filter(a=>a.client && a.client.toLowerCase()===c.name.toLowerCase() && a.date && new Date(a.date)>=today)
-    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
-  const fill = str=>str.replace(/\{first\}/g, first).replace(/\{appt\}/g, appt ? ' on '+appt.date+(appt.time?' at '+appt.time:'') : '');
-  document.getElementById('em_subject').value = fill(t.s);
-  document.getElementById('em_body').value = k==='Blank' ? EMAIL_SIG.trimStart() : fill(t.b) + EMAIL_SIG;
+  const c = emailCtx, t = emailTemplates()[k];
+  if(!t) return;
+  document.getElementById('em_subject').value = fillTpl(t.s, c);
+  document.getElementById('em_body').value = k==='Blank' ? emailSig().trimStart() : fillTpl(t.b, c) + emailSig();
   document.querySelectorAll('#tplRow button').forEach(b=>b.classList.toggle('active', b.dataset.t===k));
 }
 function closeEmail(){ document.getElementById('emailOverlay').classList.remove('active'); emailCtx = null; }
