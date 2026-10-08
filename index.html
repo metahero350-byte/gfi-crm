@@ -463,6 +463,44 @@
     .login-wrap{padding:12px;}
     .login-card{padding:24px 20px;}
   }
+
+  /* ===== Hot Board (pipeline heat cards) ===== */
+  .hot-board{margin-bottom:22px;}
+  .hot-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .hot-head h3{margin:0;color:var(--gold);font-size:15px;letter-spacing:1px;text-transform:uppercase;}
+  .hot-filters{display:flex;gap:6px;flex-wrap:wrap;}
+  .hot-filters button{background:var(--black-2);color:#ccc;border:1px solid #333;border-radius:999px;padding:5px 12px;font-size:11px;cursor:pointer;font-family:inherit;}
+  .hot-filters button.active{border-color:var(--gold);color:var(--gold);}
+  /* ICS-style card index, GFI black/gold palette */
+  .box-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;}
+  .box-grid.compact{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));max-height:520px;overflow-y:auto;padding:4px;}
+  .box-card{--led:#555;background:var(--black-2);border:1px solid #2e2e2e;border-radius:4px;cursor:pointer;position:relative;overflow:hidden;transition:all .15s;color:#e0e0e0;}
+  .box-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 4px 20px rgba(201,162,75,.22);}
+  .box-card.hot{--led:#e5483b;} .box-card.warm{--led:var(--gold-bright);} .box-card.cool{--led:#4a8fd4;}
+  .box-card-top{background:#1e1e1e;height:80px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .box-icon{width:54px;height:54px;background:linear-gradient(145deg,#1a1a1a,#0d0d0d);border:2px solid #333;border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 2px 4px rgba(0,0,0,.5);}
+  .box-led{width:8px;height:8px;border-radius:50%;position:absolute;top:6px;right:6px;background:var(--led);box-shadow:0 0 6px var(--led);}
+  .box-card.hot .box-led{animation:ledPulse 1.2s ease-in-out infinite;} .box-card.warm .box-led{animation:ledPulse 2.4s ease-in-out infinite;}
+  @keyframes ledPulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .box-diamond{width:30px;height:30px;background:var(--gold);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#000;letter-spacing:.5px;}
+  .box-score{position:absolute;top:6px;right:6px;font-size:10px;font-weight:700;color:var(--led);letter-spacing:1px;}
+  .box-badge{position:absolute;z-index:2;top:6px;left:6px;background:var(--danger);color:#fff;font-size:8px;font-weight:700;padding:2px 5px;letter-spacing:1px;}
+  .box-badge.appt{background:var(--gold);color:#000;}
+  .box-card-body{padding:10px 10px 8px;text-align:center;}
+  .box-card-body .bc-name{font-weight:700;font-size:12px;line-height:1.3;margin-bottom:3px;color:#fff;}
+  .box-card-body .bc-sub{font-size:10px;color:#888;line-height:1.4;min-height:14px;}
+  .box-actions{display:flex;border-top:1px solid #2e2e2e;}
+  .box-actions a,.box-actions button{flex:1;background:none;border:none;border-right:1px solid #2e2e2e;color:var(--gold);font-size:10px;letter-spacing:1px;padding:7px 0;text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;text-transform:uppercase;}
+  .box-actions > :last-child{border-right:none;}
+  .box-actions a:hover,.box-actions button:hover{background:#222;}
+  .box-actions .disabled{color:#444;pointer-events:none;}
+  .view-toggle{display:flex;gap:4px;margin-bottom:10px;}
+  .view-toggle button{flex:1;font-size:11px;padding:5px;border:1px solid #ccc;background:#f6f6f6;cursor:pointer;font-family:inherit;border-radius:3px;}
+  .view-toggle button.active{background:var(--black);color:var(--gold);border-color:var(--black);}
+  .tpl-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
+  .tpl-row button{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid #ccc;background:#f6f6f6;cursor:pointer;font-family:inherit;}
+  .tpl-row button.active{background:var(--black);color:var(--gold);border-color:var(--black);}
+  .send-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
 </style>
 
 <body>
@@ -551,6 +589,19 @@
       <div class="stat-card"><div class="num" id="statContacts">0</div><div class="label">Contacts on File</div></div>
     </div>
 
+    <div class="hot-board">
+      <div class="hot-head">
+        <h3>🔥 What's Hot</h3>
+        <div class="hot-filters" id="hotFilters">
+          <button data-f="active" class="active" onclick="setHotFilter('active')">All Active <span id="hotCntAll"></span></button>
+          <button data-f="hot" onclick="setHotFilter('hot')">🔥 Hot <span id="hotCntHot"></span></button>
+          <button data-f="warm" onclick="setHotFilter('warm')">⚡ Warm <span id="hotCntWarm"></span></button>
+          <button data-f="cool" onclick="setHotFilter('cool')">❄️ Cooling <span id="hotCntCool"></span></button>
+        </div>
+      </div>
+      <div class="box-grid" id="hotGrid"></div>
+    </div>
+
     <p style="font-size:11px;color:#777;margin:0 0 10px;">Drag the ⠿ handle on any tile below to rearrange your dashboard. Your layout is remembered on this device.</p>
     <div id="dashboardTiles" class="dashboard-tiles">
       <div class="dash-tile" data-tile-id="cold">
@@ -629,7 +680,12 @@
             <option value="recent">Recently Added</option>
           </select>
         </div>
-        <div style="max-height:520px;overflow-y:auto;overflow-x:auto;">
+        <div class="view-toggle" id="dirToggle">
+          <button data-m="cards" onclick="setDirMode('cards')">Cards</button>
+          <button data-m="table" onclick="setDirMode('table')">Table</button>
+        </div>
+        <div class="box-grid compact" id="contactCards"></div>
+        <div style="max-height:520px;overflow-y:auto;overflow-x:auto;" id="contactTableWrap">
           <table>
             <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Time Zone</th><th>Occupation</th><th id="ownerColHead" style="display:none;">Owner</th><th>Touch</th></tr></thead>
             <tbody id="contactsTableBody"></tbody>
@@ -810,6 +866,30 @@
       </div>
     </div>
     <div class="modal-body" id="cardBody"></div>
+  </div>
+</div>
+
+<!-- At a Glance draggable panel -->
+<!-- Email Composer -->
+<div class="overlay" id="emailOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="emailTitle">Email</h3>
+      <button class="close-x" onclick="closeEmail()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <label>Template</label>
+      <div class="tpl-row" id="tplRow"></div>
+      <label>To</label><input type="email" id="em_to">
+      <label>Subject</label><input type="text" id="em_subject">
+      <label>Message</label><textarea id="em_body" style="min-height:200px;"></textarea>
+      <div class="checkbox-row"><input type="checkbox" id="em_followup" checked><label for="em_followup" style="margin:0;">Auto-set follow-up reminder in 3 days</label></div>
+      <div class="send-row">
+        <button class="btn" onclick="sendEmail('gmail', this)">Send via Gmail</button>
+        <button class="btn secondary" onclick="sendEmail('mailto', this)">Send via Mail App</button>
+      </div>
+      <p style="font-size:11px;color:#777;margin:10px 0 0;">Opens a ready-to-send draft and logs it to this contact's history automatically.</p>
+    </div>
   </div>
 </div>
 
@@ -1389,12 +1469,26 @@ function renderContacts(){
         <td onclick="openContactCard('${c.id}')">${escapeHtml(c.timezone)}</td>
         <td onclick="openContactCard('${c.id}')">${escapeHtml(c.occupation)}</td>
         <td style="${isAdmin?'':'display:none;'}">${escapeHtml(c.ownerName||'')}</td>
-        <td><button class="btn small" onclick="event.stopPropagation();quickTouch('${c.name.replace(/'/g,"\\'")}')" title="Log a touch right now, no typing">Touch</button></td>
+        <td><button class="btn small" onclick="event.stopPropagation();quickTouch('${c.name.replace(/'/g,"\\'")}')" title="Log a touch right now, no typing">Touch</button> <button class="btn secondary small" onclick="event.stopPropagation();openEmail('${c.id}')" title="Compose email">Email</button></td>
       </tr>`).join('');
   }
+  renderContactCards(filtered);
   renderDatalists();
   renderSourceBreakdown();
   updateStat();
+}
+function getDirMode(){ try{ return localStorage.getItem('dirMode') || 'cards'; }catch(e){ return 'cards'; } }
+function setDirMode(m){ try{ localStorage.setItem('dirMode', m); }catch(e){} renderContacts(); }
+function renderContactCards(filtered){
+  const mode = getDirMode();
+  document.querySelectorAll('#dirToggle button').forEach(b=>b.classList.toggle('active', b.dataset.m===mode));
+  document.getElementById('contactCards').style.display = mode==='cards' ? '' : 'none';
+  document.getElementById('contactTableWrap').style.display = mode==='table' ? '' : 'none';
+  if(mode!=='cards') return;
+  const msgs = scopedMessages(), appts = scopedAppointments(), tasks = scopedTasks();
+  document.getElementById('contactCards').innerHTML = filtered.length
+    ? filtered.map(c=>buildBoxCard(heatFor(c, msgs, appts, tasks))).join('')
+    : '<div class="empty-note">No contacts match.</div>';
 }
 function renderSourceBreakdown(){
   const el = document.getElementById('sourceBreakdown');
@@ -1508,6 +1602,10 @@ function renderContactCard(id, editMode){
       <div><label>Time Zone</label><input type="text" value="${escapeHtml(c.timezone)}" readonly></div>
       <div><label>Source</label><input type="text" value="${escapeHtml(source)}" readonly></div>
       <div><label>Owner</label><input type="text" value="${escapeHtml(c.ownerName||'')}" readonly></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+      <button class="btn small" onclick="openEmail('${c.id}')">✉ Email ${escapeHtml((c.name||'').split(' ')[0])}</button>
+      ${c.phone?`<a class="btn secondary small" style="text-decoration:none;" href="tel:${(c.phone||'').replace(/[^\d+]/g,'')}">☎ Call</a><a class="btn secondary small" style="text-decoration:none;" href="sms:${(c.phone||'').replace(/[^\d+]/g,'')}">💬 Text</a>`:''}
     </div>
     ${lastTouch.hours>=72 ? `<div class="glance-item" style="border:1px solid #7a1f1f;border-radius:4px;padding:8px 10px;margin-top:10px;"><span class="tag overdue">Going Cold</span> Last touch ${lastTouch.label} ago via ${escapeHtml(lastTouch.channel)}.</div>` : ''}
     ${nextReminder ? `<div class="glance-item" style="border:1px solid var(--gold);border-radius:4px;padding:8px 10px;margin-top:10px;background:#fffaf0;">
@@ -1890,6 +1988,7 @@ function renderDashboard(){
     : state.currentUser.name;
   document.getElementById('welcomeTitle').textContent = 'Welcome, ' + viewingName;
   renderColdList();
+  renderHotBoard();
   const tasks = scopedTasks();
   const appointments = scopedAppointments();
   const messages = scopedMessages();
@@ -1933,6 +2032,147 @@ function renderDashboard(){
 
   updateStat();
 }
+/* ============ HOT BOARD (heat scoring) ============ */
+let hotFilter = 'active';
+function setHotFilter(f){
+  hotFilter = f;
+  document.querySelectorAll('#hotFilters button').forEach(b=>b.classList.toggle('active', b.dataset.f===f));
+  renderHotBoard();
+}
+function heatFor(c, msgs, appts, tasks){
+  const n = (c.name||'').toLowerCase();
+  const my = msgs.filter(m=>m.contact && m.contact.toLowerCase()===n);
+  const why = []; let score = 0;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const in7 = new Date(today.getTime()+7*864e5);
+  const appt = appts.filter(a=>a.client && a.client.toLowerCase()===n && a.date && new Date(a.date)>=today)
+    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+  if(appt){ const soon = new Date(appt.date)<=in7; score += soon?45:20; why.push('📅 Appt '+appt.date.slice(5)); }
+  const open = tasks.filter(t=>!t.done && t.contactName && t.contactName.toLowerCase()===n);
+  const overdue = open.filter(t=>isOverdue(t.due,t.done));
+  if(overdue.length){ score += 30; why.push('⏰ '+overdue.length+' overdue'); }
+  else if(open.length){ score += 10; why.push('🔔 follow-up set'); }
+  const age = lastMessageAge(c);
+  if(age.hours>=0){
+    if(age.hours<24){ score += 25; why.push('💬 '+age.label+' ago'); }
+    else if(age.hours<72){ score += 15; why.push('💬 '+age.label+' ago'); }
+    else { why.push('🧊 '+age.label+' silent'); }
+  }
+  const recent = my.filter(m=> Date.now()-new Date(m.ts).getTime() < 14*864e5).length;
+  if(recent){ score += Math.min(recent*5, 20); if(recent>2) why.push(recent+' touches/14d'); }
+  if(my.some(m=>m.agenda) || open.some(t=>t.agenda)){ score += 15; why.push('★ Agenda'); }
+  score = Math.min(score, 100);
+  let lane = score>=50 ? 'hot' : score>=20 ? 'warm' : (age.hours>=72 ? 'cool' : null);
+  return {c, score, why, lane, age};
+}
+function initials(name){
+  const parts = (name||'?').trim().split(/\s+/);
+  return ((parts[0]||'')[0]||'') + (parts.length>1 ? parts[parts.length-1][0] : '');
+}
+function buildBoxCard(x){
+  const c = x.c, tel = (c.phone||'').replace(/[^\d+]/g,'');
+  const nm = JSON.stringify(c.name||'').replace(/"/g,'&quot;');
+  const badge = x.why.some(w=>w.startsWith('⏰')) ? '<div class="box-badge">⚠ OVERDUE</div>'
+              : x.why.some(w=>w.startsWith('📅')) ? '<div class="box-badge appt">📅 APPT</div>' : '';
+  const sub = [c.occupation, x.age && x.age.hours>=0 ? x.age.label+' ago' : ''].filter(Boolean).join(' | ');
+  return `<div class="box-card ${x.lane||''}" onclick="openContactCard('${c.id}')" title="${escapeHtml(x.why.join('  •  '))}">
+    ${badge}
+    <div class="box-card-top">
+      ${x.lane ? `<div class="box-score">${x.score}</div>` : ''}
+      <div class="box-icon"><div class="box-led"></div><div class="box-diamond">${escapeHtml(initials(c.name).toUpperCase())}</div></div>
+    </div>
+    <div class="box-card-body"><div class="bc-name">${escapeHtml(c.name)}</div><div class="bc-sub">${escapeHtml(sub)}</div></div>
+    <div class="box-actions" onclick="event.stopPropagation()">
+      <a href="tel:${tel}" class="${tel?'':'disabled'}" onclick="quickTouch(${nm},'Call')">Call</a>
+      <a href="sms:${tel}" class="${tel?'':'disabled'}" onclick="quickTouch(${nm},'Text')">Text</a>
+      <button class="${c.email?'':'disabled'}" onclick="openEmail('${c.id}')">Email</button>
+    </div>
+  </div>`;
+}
+function renderHotBoard(){
+  const grid = document.getElementById('hotGrid'); if(!grid) return;
+  const msgs = scopedMessages(), appts = scopedAppointments(), tasks = scopedTasks();
+  const all = scopedContacts().map(c=>heatFor(c, msgs, appts, tasks)).filter(x=>x.lane);
+  const cnt = l=>all.filter(x=>x.lane===l).length;
+  document.getElementById('hotCntAll').textContent = '('+all.length+')';
+  document.getElementById('hotCntHot').textContent = '('+cnt('hot')+')';
+  document.getElementById('hotCntWarm').textContent = '('+cnt('warm')+')';
+  document.getElementById('hotCntCool').textContent = '('+cnt('cool')+')';
+  const rank = {hot:0, warm:1, cool:2};
+  const list = (hotFilter==='active' ? all : all.filter(x=>x.lane===hotFilter))
+    .sort((a,b)=> rank[a.lane]-rank[b.lane] || (a.lane==='cool' ? b.age.hours-a.age.hours : b.score-a.score));
+  grid.innerHTML = list.length ? list.map(buildBoxCard).join('')
+    : '<div class="empty-note" style="color:#888;">Nothing here yet — log a touch or book an appointment.</div>';
+}
+
+/* ============ DIRECT EMAIL ============ */
+const EMAIL_SIG = '\n\nAaron Duchane Sr.\n360 Degree Specialist | Heritage Protection Solutions\nLicensed in CA & NV';
+const EMAIL_TEMPLATES = {
+  'Follow-Up': {s:'Following up, {first}', b:'Hi {first},\n\nWanted to circle back on our last conversation. Do you have 15 minutes this week to finish what we started? I can work around your schedule.'},
+  'Re-Engage': {s:'Still on your list, {first}?', b:'Hi {first},\n\nIt\'s been a little while — I know life gets busy. Most families I work with say protecting their income and home is "on the list." If that\'s you, let\'s knock out a quick 15-minute review. What day works?'},
+  'Appt Confirm': {s:'Confirming our appointment', b:'Hi {first},\n\nLooking forward to our meeting{appt}. Reply here if anything changes and I\'ll adjust.'},
+  'Intro': {s:'Quick intro — Aaron Duchane', b:'Hi {first},\n\nGreat connecting. I help families protect their income, mortgage, and retirement — and set up estate plans so nothing falls through the cracks. Open to a short call to see if any of it fits?'},
+  'Blank': {s:'', b:''}
+};
+let emailCtx = null;
+function openEmail(contactId){
+  const c = state.contacts.find(x=>x.id===contactId);
+  if(!c) return;
+  emailCtx = c;
+  document.getElementById('emailTitle').textContent = 'Email — ' + c.name;
+  document.getElementById('em_to').value = c.email || '';
+  document.getElementById('tplRow').innerHTML = Object.keys(EMAIL_TEMPLATES).map(k=>`<button data-t="${k}" onclick="applyTemplate('${k}')">${k}</button>`).join('');
+  const age = lastMessageAge(c);
+  applyTemplate(age.hours>=72 ? 'Re-Engage' : age.hours<0 ? 'Intro' : 'Follow-Up');
+  document.getElementById('emailOverlay').classList.add('active');
+}
+function applyTemplate(k){
+  const c = emailCtx, t = EMAIL_TEMPLATES[k];
+  const first = (c.name||'').split(' ')[0];
+  const today = new Date(); today.setHours(0,0,0,0);
+  const appt = scopedAppointments().filter(a=>a.client && a.client.toLowerCase()===c.name.toLowerCase() && a.date && new Date(a.date)>=today)
+    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+  const fill = str=>str.replace(/\{first\}/g, first).replace(/\{appt\}/g, appt ? ' on '+appt.date+(appt.time?' at '+appt.time:'') : '');
+  document.getElementById('em_subject').value = fill(t.s);
+  document.getElementById('em_body').value = k==='Blank' ? EMAIL_SIG.trimStart() : fill(t.b) + EMAIL_SIG;
+  document.querySelectorAll('#tplRow button').forEach(b=>b.classList.toggle('active', b.dataset.t===k));
+}
+function closeEmail(){ document.getElementById('emailOverlay').classList.remove('active'); emailCtx = null; }
+async function sendEmail(mode, btn){
+  const c = emailCtx; if(!c) return;
+  const to = document.getElementById('em_to').value.trim();
+  const su = document.getElementById('em_subject').value.trim();
+  const body = document.getElementById('em_body').value;
+  if(!to){ alert('Add an email address.'); return; }
+  const url = mode==='gmail'
+    ? 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body)
+    : 'mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
+  if(mode==='gmail') window.open(url, '_blank'); else window.location.href = url;
+  const owner = effectiveOwner();
+  btn.disabled = true;
+  try{
+    const jobs = [db.collection('messages').add({
+      contact: c.name, channel: 'Email',
+      content: 'Subject: ' + su + ' — ' + body.split('\n\nAaron Duchane')[0].slice(0, 280),
+      agenda: false, ts: new Date().toISOString(), ownerId: owner.uid
+    })];
+    if(!c.email && to) jobs.push(db.collection('contacts').doc(c.id).update({email: to}));
+    if(document.getElementById('em_followup').checked){
+      const d = new Date(Date.now()+3*864e5);
+      const due = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      jobs.push(db.collection('tasks').add({
+        title:'Follow up on email with ' + c.name, assignee: owner.uid, assigneeName: owner.name,
+        priority:'Medium', category:'Keep/Other', contactName: c.name, due, dueTime:'', dueTimezone:'PST',
+        agenda:false, done:false, isReminder:true, ownerId: owner.uid, ownerName: owner.name
+      }));
+    }
+    await Promise.all(jobs);
+    closeEmail();
+  }catch(err){ alert('Draft opened, but logging failed: ' + err.message); }
+  btn.disabled = false;
+}
+document.getElementById('emailOverlay').addEventListener('click', e=>{ if(e.target.id==='emailOverlay') closeEmail(); });
+
 function jumpToContact(name){
   const c = findContactByName(name);
   switchView('contacts');
