@@ -888,7 +888,7 @@
         <button class="btn" onclick="sendEmail('gmail', this)">Send via Gmail</button>
         <button class="btn secondary" onclick="sendEmail('mailto', this)">Send via Mail App</button>
       </div>
-      <p style="font-size:11px;color:#777;margin:10px 0 0;">Opens a ready-to-send draft and logs it to this contact's history automatically.</p>
+      <p style="font-size:11px;color:#777;margin:10px 0 0;">Gmail sends from heritage.protection316@gmail.com. Opens a ready-to-send draft and logs it to this contact's history automatically.</p>
     </div>
   </div>
 </div>
@@ -2106,6 +2106,7 @@ function renderHotBoard(){
 }
 
 /* ============ DIRECT EMAIL ============ */
+const SEND_AS = 'heritage.protection316@gmail.com';  // Gmail account outreach is sent from
 const EMAIL_SIG = '\n\nAaron Duchane Sr.\n360 Degree Specialist | Heritage Protection Solutions\nLicensed in CA & NV';
 const EMAIL_TEMPLATES = {
   'Follow-Up': {s:'Following up, {first}', b:'Hi {first},\n\nWanted to circle back on our last conversation. Do you have 15 minutes this week to finish what we started? I can work around your schedule.'},
@@ -2145,7 +2146,7 @@ async function sendEmail(mode, btn){
   const body = document.getElementById('em_body').value;
   if(!to){ alert('Add an email address.'); return; }
   const url = mode==='gmail'
-    ? 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body)
+    ? 'https://mail.google.com/mail/?authuser='+encodeURIComponent(SEND_AS)+'&view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body)
     : 'mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
   if(mode==='gmail') window.open(url, '_blank'); else window.location.href = url;
   const owner = effectiveOwner();
