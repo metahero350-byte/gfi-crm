@@ -578,6 +578,7 @@
   <button data-view="appointments" onclick="switchView('appointments')">Appointments</button>
   <button data-view="messages" onclick="switchView('messages')">Messages</button>
   <button data-view="tasks" onclick="switchView('tasks')">Tasks</button>
+  <button data-view="leads" id="leadsTabBtn" style="display:none;" onclick="switchView('leads')">Leads</button>
   <button data-view="team" onclick="switchView('team')">Team</button>
 </nav>
 
@@ -646,6 +647,34 @@
           <div id="recentMsgList"></div>
         </div>
       </div>
+      <div class="dash-tile" data-tile-id="leadsdue" id="leadsDueTile" style="display:none;">
+        <div class="panel" style="height:100%;">
+          <div class="tile-head"><span class="tile-handle" title="Drag to reorder">⠿</span><h3 class="panel-title">📬 Lead Follow-Ups Due</h3></div>
+          <div id="leadsDueList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADS (Wix "Find Your Path" capture) -->
+  <section class="view" id="view-leads">
+    <h2 class="view-title">Website Leads</h2>
+    <p class="view-sub">Captured from the Wix "Find Your Path" form. Follow-ups send from your Gmail. Mark <strong>Booked</strong> or <strong>Opted out</strong> to stop the sequence.</p>
+    <div class="panel">
+      <div class="search-bar">
+        <select id="leadStatusFilter" onchange="renderLeads()">
+          <option value="due">Due now</option>
+          <option value="active">All active</option>
+          <option value="booked">Booked</option>
+          <option value="optout">Opted out</option>
+          <option value="done">Sequence complete</option>
+          <option value="">Everything</option>
+        </select>
+        <select id="leadPathFilter" onchange="renderLeads()">
+          <option value="">Both paths</option><option value="client">Client path</option><option value="partner">Partner path</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto;" id="leadsList"></div>
     </div>
   </section>
 
@@ -945,7 +974,7 @@ const db = firebase.firestore();
    Populated live by Firestore onSnapshot listeners. Every render function
    reads from this — nothing here is the source of truth, Firestore is. */
 let state = {
-  contacts: [], appointments: [], messages: [], tasks: [], users: [],
+  contacts: [], appointments: [], messages: [], tasks: [], users: [], leads: [],
   currentUser: null,  // { uid, name, email, role }
   viewAsUid: null      // admin-only: when set, dashboard/CRUD act as this team member
 };
@@ -1127,6 +1156,14 @@ function attachListeners(){
   bindCollection('appointments','appointments');
   bindCollection('messages','messages');
   bindCollection('tasks','tasks',[['assignee', uid]]);
+  if(isAdmin){
+    unsubscribers.push(db.collection('leads').onSnapshot(snap=>{
+      state.leads = snap.docs.map(d=>Object.assign({id:d.id}, d.data()));
+      onDataChanged();
+    }, err=>console.warn('Leads listener:', err.message)));
+  }
+  const showLeads = isAdmin ? '' : 'none';
+  ['leadsTabBtn','leadsDueTile'].forEach(i=>{ const el=document.getElementById(i); if(el) el.style.display = showLeads; });
   unsubscribers.push(db.collection('playbook').doc('main').onSnapshot(d=>{
     try{ state.playbook = d.exists ? JSON.parse(d.data().json) : null; }catch(e){ state.playbook = null; console.warn('Playbook JSON invalid', e); }
     onDataChanged();
@@ -1153,7 +1190,7 @@ function onDataChanged(){
   renderScheduled = true;
   requestAnimationFrame(()=>{
     renderScheduled = false;
-    renderContacts(); renderAppointments(); renderMessages(); renderTasks(); renderDashboard();
+    renderContacts(); renderAppointments(); renderMessages(); renderTasks(); renderDashboard(); renderLeads(); renderLeadsDue();
   });
 }
 function populateAssigneeDropdowns(){
@@ -1252,6 +1289,7 @@ function switchView(name){
   if(name==='messages') renderMessages();
   if(name==='tasks') renderTasks();
   if(name==='team') renderTeam();
+  if(name==='leads') renderLeads();
 }
 
 /* ============ HELPERS ============ */
@@ -2234,7 +2272,7 @@ async function savePlaybook(btn){
 
 /* ============ DIRECT EMAIL ============ */
 const SEND_AS = 'heritage.protection316@gmail.com';  // Gmail account outreach is sent from
-const EMAIL_SIG = '\n\nAaron Duchane Sr.\n360 Degree Specialist | Heritage Protection Solutions\nLicensed in CA & NV';
+const EMAIL_SIG = '\n\nAaron Duchane Sr.\n360 Degree Specialist | Heritage Protection Solutions\nCA Lic# 0K48492 · NV Lic# 4135418\nOutside CA or NV? Reach out, I can expand to serve your state.';
 const EMAIL_TEMPLATES = {
   'Follow-Up': {s:'Following up, {first}', b:'Hi {first},\n\nWanted to circle back on our last conversation. Do you have 15 minutes this week to finish what we started? I can work around your schedule.'},
   'Re-Engage': {s:'Still on your list, {first}?', b:'Hi {first},\n\nIt\'s been a little while — I know life gets busy. Most families I work with say protecting their income and home is "on the list." If that\'s you, let\'s knock out a quick 15-minute review. What day works?'},
@@ -2311,6 +2349,142 @@ async function sendEmail(mode, btn){
   btn.disabled = false;
 }
 document.getElementById('emailOverlay').addEventListener('click', e=>{ if(e.target.id==='emailOverlay') closeEmail(); });
+
+/* ============ WEBSITE LEADS (Wix "Find Your Path") ============ */
+// Sequence days after capture. Status 'active' leads only; Booked / Opted out stop everything.
+const LEAD_LINKS = {
+  client: 'https://calendly.com/aaron-duchane/clarity-session-overview',
+  partner: 'https://calendly.com/aaron-duchane/business-overview'
+};
+const LEAD_LICENSE = 'CA Lic# 0K48492 · NV Lic# 4135418\nOutside CA or NV? Reach out, I can expand to serve your state.';
+const LEAD_OPTOUT = '\n\nP.S. Not the right time? Just reply "stop" and I won\'t email again.';
+const LEAD_SEQ = {
+  client: [
+    {d:1,   s:'Thanks for reaching out, {first}', b:'Hi {first},\n\nThanks for filling out the Find Your Path form. I read your answers personally. When you\'re ready, grab a time that works for you and we\'ll map out what protecting your family looks like:\n{link}'},
+    {d:3,   s:'Quick question, {first}', b:'Hi {first},\n\nOf everything on your list, what\'s the one thing that would give you the most peace of mind if it were handled? A 30-minute Clarity Session is the easiest way to get a straight answer:\n{link}'},
+    {d:7,   s:'Still on your list?', b:'Hi {first},\n\nMost families I talk with say this is "on the list" and life keeps happening. No pressure. If this week works, here\'s my calendar:\n{link}'},
+    {d:30,  s:'Checking in, {first}', b:'Hi {first},\n\nIt\'s been about a month since you reached out. If anything has changed with your family, home, or work, I\'m happy to take a fresh look with you:\n{link}'},
+    {d:182, s:'Six-month check-in', b:'Hi {first},\n\nHalf a year goes fast. New job, new home, new baby, or a birthday that changes rates? Those are the moments worth a quick review:\n{link}'},
+    {d:365, s:'One year later, {first}', b:'Hi {first},\n\nA year ago you started looking into protecting your family. If you\'d still like to get that done, I\'d be glad to help:\n{link}'}
+  ],
+  partner: [
+    {d:1,  s:'Great to connect, {first}', b:'Hi {first},\n\nThanks for raising your hand about partnering. The Business Overview is the quickest way to see how we work together and whether it fits:\n{link}'},
+    {d:7,  s:'Following up on partnering', b:'Hi {first},\n\nWanted to follow up on your interest. Do you have 30 minutes this week or next for the Business Overview?\n{link}'},
+    {d:30, s:'Door\'s still open, {first}', b:'Hi {first},\n\nNo pressure at all. If partnering is still on your mind, my calendar is here whenever you\'re ready:\n{link}'}
+  ]
+};
+function leadName(l){ return ((l.firstName||'')+' '+(l.lastName||'')).trim() || l.email || 'Lead'; }
+function leadCreated(l){ const t = l.createdAt && l.createdAt.toDate ? l.createdAt.toDate() : new Date(l.createdAt||0); return isNaN(t) ? new Date(0) : t; }
+function leadSeq(l){ return LEAD_SEQ[l.path==='partner' ? 'partner' : 'client']; }
+// Highest step whose day has arrived and hasn't been sent. Earlier missed steps are skipped, never batched.
+function leadDueStep(l){
+  if((l.status||'active') !== 'active') return -1;
+  const sent = l.sentSteps || [], age = (Date.now() - leadCreated(l)) / 864e5;
+  let due = -1;
+  leadSeq(l).forEach((st,i)=>{ if(age >= st.d && !sent.includes(i)) due = i; });
+  if(due >= 0 && sent.some(i=>i>due)) return -1;
+  return due;
+}
+function leadNextDate(l){
+  const sent = l.sentSteps || [], last = sent.length ? Math.max(...sent) : -1, nxt = leadSeq(l)[last+1];
+  return nxt ? new Date(leadCreated(l).getTime() + nxt.d*864e5) : null;
+}
+function leadSig(){ const s = emailSig(); return /Lic#/.test(s) ? s : s + '\n' + LEAD_LICENSE; }
+function leadFill(str, l){
+  return String(str||'').replace(/\{first\}/g, l.firstName || 'there')
+    .replace(/\{link\}/g, LEAD_LINKS[l.path==='partner' ? 'partner' : 'client']);
+}
+function renderLeadsDue(){
+  const el = document.getElementById('leadsDueList'); if(!el) return;
+  const due = (state.leads||[]).filter(l=>leadDueStep(l) >= 0);
+  const fresh = (state.leads||[]).filter(l=>(Date.now()-leadCreated(l)) < 864e5 && (l.status||'active')==='active');
+  el.innerHTML = (due.length || fresh.length)
+    ? `<p style="font-size:13px;margin:0 0 8px;"><strong>${due.length}</strong> follow-up${due.length===1?'':'s'} due · <strong>${fresh.length}</strong> new today</p>`
+      + due.slice(0,5).map(l=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #eee;font-size:13px;">
+          <span>${escapeHtml(leadName(l))} <span style="color:#777;">· ${l.path==='partner'?'Partner':'Client'} #${leadDueStep(l)+1}</span></span>
+          <button class="btn small" onclick="emailLead('${l.id}')">Email</button></div>`).join('')
+      + `<button class="btn secondary small" style="margin-top:8px;" onclick="switchView('leads')">Open Leads</button>`
+    : '<p style="font-size:13px;color:#777;">Nothing due. New website leads land here.</p>';
+}
+function renderLeads(){
+  const el = document.getElementById('leadsList'); if(!el) return;
+  const sf = document.getElementById('leadStatusFilter').value, pf = document.getElementById('leadPathFilter').value;
+  let rows = (state.leads||[]).slice().sort((a,b)=>leadCreated(b)-leadCreated(a));
+  if(pf) rows = rows.filter(l=>(l.path||'client')===pf);
+  if(sf==='due') rows = rows.filter(l=>leadDueStep(l) >= 0);
+  else if(sf) rows = rows.filter(l=>(l.status||'active')===sf);
+  if(!rows.length){ el.innerHTML = '<p style="font-size:13px;color:#777;padding:8px 0;">No leads match.</p>'; return; }
+  el.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <tr style="text-align:left;border-bottom:2px solid #ddd;"><th>Lead</th><th>Path</th><th>Answers</th><th>Captured</th><th>Sequence</th><th></th></tr>`
+    + rows.map(l=>{
+      const st = l.status||'active', due = leadDueStep(l), seq = leadSeq(l), sent = (l.sentSteps||[]).length;
+      const nx = leadNextDate(l);
+      const seqTxt = st!=='active' ? `<strong>${st==='booked'?'Booked ✓':st==='optout'?'Opted out':'Complete'}</strong>`
+        : due>=0 ? `<strong style="color:#7a1f1f;">Email #${due+1} due</strong>` : nx ? `Next ${nx.toLocaleDateString()}` : 'Complete';
+      const ans = Object.entries(l.answers||{}).map(([k,v])=>`<div><span style="color:#777;">${escapeHtml(k)}:</span> ${escapeHtml(v)}</div>`).join('');
+      return `<tr style="border-bottom:1px solid #eee;vertical-align:top;">
+        <td style="padding:6px 4px;"><strong>${escapeHtml(leadName(l))}</strong><div>${escapeHtml(l.email||'')}</div><div>${escapeHtml(l.phone||'')}</div><div style="color:#777;">${escapeHtml(l.state||'')}</div></td>
+        <td style="padding:6px 4px;">${l.path==='partner'?'Partner':'Client'}</td>
+        <td style="padding:6px 4px;font-size:12px;">${ans}</td>
+        <td style="padding:6px 4px;">${leadCreated(l).toLocaleDateString()}</td>
+        <td style="padding:6px 4px;">${seqTxt}<div style="color:#777;">${sent}/${seq.length} sent</div></td>
+        <td style="padding:6px 4px;white-space:nowrap;">
+          ${st==='active' ? `<button class="btn small" onclick="emailLead('${l.id}')">Email${due>=0?' #'+(due+1):''}</button>
+            <button class="btn secondary small" onclick="setLeadStatus('${l.id}','booked')">Booked</button>
+            <button class="btn secondary small" onclick="setLeadStatus('${l.id}','optout')">Opted out</button>`
+          : `<button class="btn secondary small" onclick="setLeadStatus('${l.id}','active')">Resume</button>`}
+          ${l.phone ? `<a class="btn secondary small" href="tel:${escapeHtml(l.phone)}">Call</a> <a class="btn secondary small" href="sms:${escapeHtml(l.phone)}">Text</a>` : ''}
+          ${l.contactId ? '' : `<button class="btn secondary small" onclick="leadToContact('${l.id}')">+ Contact</button>`}
+        </td></tr>`;
+    }).join('') + '</table>';
+}
+async function emailLead(id){
+  const l = (state.leads||[]).find(x=>x.id===id); if(!l || !l.email) { alert('This lead has no email.'); return; }
+  const seq = leadSeq(l), sent = l.sentSteps || [];
+  let i = leadDueStep(l);
+  if(i < 0){ i = sent.length ? Math.max(...sent)+1 : 0; if(i >= seq.length){ alert('Sequence complete for this lead.'); return; } }
+  const st = seq[i];
+  const body = leadFill(st.b, l) + leadSig() + LEAD_OPTOUT;
+  const url = 'https://mail.google.com/mail/?authuser='+encodeURIComponent(SEND_AS)+'&view=cm&fs=1&to='+encodeURIComponent(l.email)+'&su='+encodeURIComponent(leadFill(st.s, l))+'&body='+encodeURIComponent(body);
+  window.open(url, '_blank');
+  // Mark this step plus any skipped earlier steps so nothing double-sends.
+  const covered = seq.map((_,k)=>k).filter(k=>k<=i);
+  const owner = effectiveOwner();
+  try{
+    await Promise.all([
+      db.collection('leads').doc(id).update({
+        sentSteps: Array.from(new Set(sent.concat(covered))).sort((a,b)=>a-b),
+        lastSentAt: new Date().toISOString(),
+        status: i >= seq.length-1 ? 'done' : 'active'
+      }),
+      db.collection('messages').add({ contact: leadName(l), channel: 'Email',
+        content: 'Lead follow-up #' + (i+1) + ' — ' + leadFill(st.s, l), agenda: false,
+        ts: new Date().toISOString(), ownerId: owner.uid })
+    ]);
+  }catch(err){ alert('Draft opened, but logging failed: ' + err.message); }
+}
+async function setLeadStatus(id, status){
+  const patch = { status, statusAt: new Date().toISOString() };
+  if(status==='booked') patch.bookedAt = patch.statusAt;
+  try{ await db.collection('leads').doc(id).update(patch); }catch(err){ alert('Could not update lead: ' + err.message); }
+}
+async function leadToContact(id){
+  const l = (state.leads||[]).find(x=>x.id===id); if(!l) return;
+  const existing = state.contacts.find(c=>(c.email||'').toLowerCase()===(l.email||'').toLowerCase() && l.email);
+  const owner = effectiveOwner();
+  try{
+    let cid = existing && existing.id;
+    if(!cid){
+      const ref = await db.collection('contacts').add({
+        name: leadName(l), phone: l.phone||'', email: l.email||'', marital:'', housing:'', occupation:'', children:'', age:'', dob:'', timezone:'',
+        notes: 'Website lead (' + (l.path==='partner'?'Partner':'Client') + ' path). ' + Object.entries(l.answers||{}).map(([k,v])=>k+': '+v).join(' | '),
+        ownerId: owner.uid, ownerName: owner.name, createdAt: new Date().toISOString()
+      });
+      cid = ref.id;
+    }
+    await db.collection('leads').doc(id).update({ contactId: cid });
+  }catch(err){ alert('Could not add contact: ' + err.message); }
+}
 
 function jumpToContact(name){
   const c = findContactByName(name);

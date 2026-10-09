@@ -3,7 +3,7 @@
    load instantly and offline. Firestore/Auth calls always go to the network —
    this never caches or intercepts live data, only the static app shell. */
 
-const CACHE_NAME = 'aarons-agenda-shell-v13';
+const CACHE_NAME = 'aarons-agenda-shell-v14';
 const SHELL_FILES = [
   './',
   './index.html',
