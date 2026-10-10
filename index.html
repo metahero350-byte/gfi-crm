@@ -704,6 +704,12 @@
           <label>Notes</label><textarea id="c_notes"></textarea>
           <button class="btn" type="submit">Save Contact</button>
         </form>
+        <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,.08);padding-top:14px">
+          <h3 class="panel-title" style="font-size:13px">Import CSV</h3>
+          <p class="view-sub" style="margin:0 0 8px;font-size:12px">Wix Contacts &rarr; Import / Export &rarr; Export. Duplicates (same email or phone) are skipped.</p>
+          <input type="file" id="csvImport" accept=".csv,text/csv" onchange="importContactsCsv(this)">
+          <div id="csvImportMsg" style="font-size:12px;margin-top:6px;color:#aaa"></div>
+        </div>
       </div>
       <div class="panel">
         <h3 class="panel-title">Directory (<span id="contactCountLabel">0</span>)</h3>
@@ -1400,6 +1406,55 @@ function startDictation(targetId, btn){
 }
 
 /* ============ CONTACTS ============ */
+/* ============ CSV IMPORT (Wix Contacts export or any CSV with Name/Email/Phone) ============ */
+function parseCsv(text){
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){ if(ch=='"'){ if(text[i+1]=='"'){f+='"';i++;} else q=false; } else f+=ch; }
+    else if(ch=='"') q=true;
+    else if(ch==','){ row.push(f); f=''; }
+    else if(ch=='\n' || ch=='\r'){ if(ch=='\r' && text[i+1]=='\n') i++; row.push(f); rows.push(row); row=[]; f=''; }
+    else f+=ch;
+  }
+  if(f!=='' || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r=>r.some(c=>c.trim()));
+}
+async function importContactsCsv(input){
+  const msg=document.getElementById('csvImportMsg'); const file=input.files[0]; if(!file) return;
+  try{
+    const rows=parseCsv((await file.text()).replace(/^\uFEFF/,''));
+    const head=rows.shift().map(h=>h.trim().toLowerCase());
+    const col=(...res)=>head.findIndex(h=>res.some(re=>re.test(h)));
+    const iFirst=col(/^first name/), iLast=col(/^last name/), iName=col(/^name$/,/^full name/),
+          iEmail=col(/^email/), iPhone=col(/^phone/), iLabels=col(/^labels?$/), iCompany=col(/company/), iTitle=col(/position|title|occupation/);
+    const val=(r,i)=>i>=0 ? String(r[i]||'').trim() : '';
+    const digits=(x)=>String(x||'').replace(/\D/g,'').slice(-10);
+    const owner=effectiveOwner();
+    const haveEmail=new Set(state.contacts.map(c=>(c.email||'').toLowerCase()).filter(Boolean));
+    const havePhone=new Set(state.contacts.map(c=>digits(c.phone)).filter(x=>x.length==10));
+    let added=0, skipped=0; let batch=db.batch(), n=0; const now=new Date().toISOString();
+    for(const r of rows){
+      const name=(val(r,iName) || [val(r,iFirst),val(r,iLast)].filter(Boolean).join(' ')).trim();
+      const email=val(r,iEmail).toLowerCase(), phone=val(r,iPhone);
+      if(!name && !email){ skipped++; continue; }
+      if((email && haveEmail.has(email)) || (digits(phone).length==10 && havePhone.has(digits(phone)))){ skipped++; continue; }
+      const labels=val(r,iLabels);
+      batch.set(db.collection('contacts').doc(), {
+        name: name || email, phone, email, occupation: [val(r,iTitle), val(r,iCompany)].filter(Boolean).join(' @ '),
+        marital:'', housing:'', children:'', age:'', dob:'', timezone:'PST',
+        notes: 'Imported ' + now.slice(0,10) + ' from ' + file.name + (labels ? ' (labels: ' + labels + ')' : '') + '. No Find Your Path submission; personal outreach only.',
+        source:'csv-import', ownerId: owner.uid, ownerName: owner.name, createdAt: now
+      });
+      if(email) haveEmail.add(email); if(digits(phone).length==10) havePhone.add(digits(phone));
+      added++; if(++n==400){ await batch.commit(); batch=db.batch(); n=0; }
+    }
+    if(n) await batch.commit();
+    msg.textContent = 'Imported ' + added + ' contact(s), skipped ' + skipped + ' duplicate/blank row(s).';
+  }catch(err){ msg.textContent = 'Import failed: ' + (err.message||err); }
+  input.value='';
+}
+
 async function addContact(e){
   e.preventDefault();
   const dob = document.getElementById('c_dob').value;
