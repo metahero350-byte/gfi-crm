@@ -463,50 +463,6 @@
     .login-wrap{padding:12px;}
     .login-card{padding:24px 20px;}
   }
-
-  /* ===== Hot Board (pipeline heat cards) ===== */
-  .hot-board{margin-bottom:22px;}
-  .hot-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
-  .hot-head h3{margin:0;color:var(--gold);font-size:15px;letter-spacing:1px;text-transform:uppercase;}
-  .hot-filters{display:flex;gap:6px;flex-wrap:wrap;}
-  .hot-filters button{background:var(--black-2);color:#ccc;border:1px solid #333;border-radius:999px;padding:5px 12px;font-size:11px;cursor:pointer;font-family:inherit;}
-  .hot-filters button.active{border-color:var(--gold);color:var(--gold);}
-  /* ICS-style card index, GFI black/gold palette */
-  .box-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;}
-  .box-grid.compact{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));max-height:520px;overflow-y:auto;padding:4px;}
-  .box-card{--led:#555;background:var(--black-2);border:1px solid #2e2e2e;border-radius:4px;cursor:pointer;position:relative;overflow:hidden;transition:all .15s;color:#e0e0e0;}
-  .box-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 4px 20px rgba(201,162,75,.22);}
-  .box-card.hot{--led:#e5483b;} .box-card.warm{--led:var(--gold-bright);} .box-card.cool{--led:#4a8fd4;}
-  .box-card-top{background:#1e1e1e;height:80px;display:flex;align-items:center;justify-content:center;position:relative;}
-  .box-icon{width:54px;height:54px;background:linear-gradient(145deg,#1a1a1a,#0d0d0d);border:2px solid #333;border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 2px 4px rgba(0,0,0,.5);}
-  .box-led{width:8px;height:8px;border-radius:50%;position:absolute;top:6px;right:6px;background:var(--led);box-shadow:0 0 6px var(--led);}
-  .box-card.hot .box-led{animation:ledPulse 1.2s ease-in-out infinite;} .box-card.warm .box-led{animation:ledPulse 2.4s ease-in-out infinite;}
-  @keyframes ledPulse{0%,100%{opacity:1}50%{opacity:.4}}
-  .box-diamond{width:30px;height:30px;background:var(--gold);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#000;letter-spacing:.5px;}
-  .box-score{position:absolute;top:6px;right:6px;font-size:10px;font-weight:700;color:var(--led);letter-spacing:1px;}
-  .box-badge{position:absolute;z-index:2;top:6px;left:6px;background:var(--danger);color:#fff;font-size:8px;font-weight:700;padding:2px 5px;letter-spacing:1px;}
-  .box-badge.appt{background:var(--gold);color:#000;}
-  .box-card-body{padding:10px 10px 8px;text-align:center;}
-  .box-card-body .bc-name{font-weight:700;font-size:12px;line-height:1.3;margin-bottom:3px;color:#fff;}
-  .box-card-body .bc-sub{font-size:10px;color:#888;line-height:1.4;min-height:14px;}
-  .box-actions{display:flex;border-top:1px solid #2e2e2e;}
-  .box-actions a,.box-actions button{flex:1;background:none;border:none;border-right:1px solid #2e2e2e;color:var(--gold);font-size:10px;letter-spacing:1px;padding:7px 0;text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;text-transform:uppercase;}
-  .box-actions > :last-child{border-right:none;}
-  .box-actions a:hover,.box-actions button:hover{background:#222;}
-  .box-actions .disabled{color:#444;pointer-events:none;}
-  .view-toggle{display:flex;gap:4px;margin-bottom:10px;}
-  .view-toggle button{flex:1;font-size:11px;padding:5px;border:1px solid #ccc;background:#f6f6f6;cursor:pointer;font-family:inherit;border-radius:3px;}
-  .view-toggle button.active{background:var(--black);color:var(--gold);border-color:var(--black);}
-  .pb-panel{margin-top:14px;border:1px solid var(--gold);border-radius:6px;padding:12px;background:#fffdf6;}
-  .pb-panel h4{margin:0 0 8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;}
-  .pb-next{font-size:13px;margin:8px 0;}
-  .pb-list{margin:6px 0 0;padding-left:18px;font-size:12px;color:#333;}
-  .pb-opp{font-size:12px;margin:4px 0;padding:6px 8px;background:#f6f1e3;border-radius:4px;}
-  .pb-opp b{color:#000;}
-  .tpl-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
-  .tpl-row button{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid #ccc;background:#f6f6f6;cursor:pointer;font-family:inherit;}
-  .tpl-row button.active{background:var(--black);color:var(--gold);border-color:var(--black);}
-  .send-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
 </style>
 
 <body>
@@ -578,7 +534,6 @@
   <button data-view="appointments" onclick="switchView('appointments')">Appointments</button>
   <button data-view="messages" onclick="switchView('messages')">Messages</button>
   <button data-view="tasks" onclick="switchView('tasks')">Tasks</button>
-  <button data-view="leads" id="leadsTabBtn" style="display:none;" onclick="switchView('leads')">Leads</button>
   <button data-view="team" onclick="switchView('team')">Team</button>
 </nav>
 
@@ -594,19 +549,6 @@
       <div class="stat-card"><div class="num" id="statOverdue">0</div><div class="label">Overdue Tasks</div></div>
       <div class="stat-card"><div class="num" id="statAppts">0</div><div class="label">Upcoming Appointments</div></div>
       <div class="stat-card"><div class="num" id="statContacts">0</div><div class="label">Contacts on File</div></div>
-    </div>
-
-    <div class="hot-board">
-      <div class="hot-head">
-        <h3>🔥 What's Hot</h3>
-        <div class="hot-filters" id="hotFilters">
-          <button data-f="active" class="active" onclick="setHotFilter('active')">All Active <span id="hotCntAll"></span></button>
-          <button data-f="hot" onclick="setHotFilter('hot')">🔥 Hot <span id="hotCntHot"></span></button>
-          <button data-f="warm" onclick="setHotFilter('warm')">⚡ Warm <span id="hotCntWarm"></span></button>
-          <button data-f="cool" onclick="setHotFilter('cool')">❄️ Cooling <span id="hotCntCool"></span></button>
-        </div>
-      </div>
-      <div class="box-grid" id="hotGrid"></div>
     </div>
 
     <p style="font-size:11px;color:#777;margin:0 0 10px;">Drag the ⠿ handle on any tile below to rearrange your dashboard. Your layout is remembered on this device.</p>
@@ -647,34 +589,6 @@
           <div id="recentMsgList"></div>
         </div>
       </div>
-      <div class="dash-tile" data-tile-id="leadsdue" id="leadsDueTile" style="display:none;">
-        <div class="panel" style="height:100%;">
-          <div class="tile-head"><span class="tile-handle" title="Drag to reorder">⠿</span><h3 class="panel-title">📬 Lead Follow-Ups Due</h3></div>
-          <div id="leadsDueList"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LEADS (Wix "Find Your Path" capture) -->
-  <section class="view" id="view-leads">
-    <h2 class="view-title">Website Leads</h2>
-    <p class="view-sub">Captured from the Wix "Find Your Path" form. Follow-ups send from your Gmail. Mark <strong>Booked</strong> or <strong>Opted out</strong> to stop the sequence.</p>
-    <div class="panel">
-      <div class="search-bar">
-        <select id="leadStatusFilter" onchange="renderLeads()">
-          <option value="active" selected>All active</option>
-          <option value="due">Due now</option>
-          <option value="booked">Booked</option>
-          <option value="optout">Opted out</option>
-          <option value="done">Sequence complete</option>
-          <option value="">Everything</option>
-        </select>
-        <select id="leadPathFilter" onchange="renderLeads()">
-          <option value="">Both paths</option><option value="client">Client path</option><option value="partner">Partner path</option>
-        </select>
-      </div>
-      <div style="overflow-x:auto;" id="leadsList"></div>
     </div>
   </section>
 
@@ -704,12 +618,6 @@
           <label>Notes</label><textarea id="c_notes"></textarea>
           <button class="btn" type="submit">Save Contact</button>
         </form>
-        <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,.08);padding-top:14px">
-          <h3 class="panel-title" style="font-size:13px">Import CSV</h3>
-          <p class="view-sub" style="margin:0 0 8px;font-size:12px">Wix Contacts &rarr; Import / Export &rarr; Export. Duplicates (same email or phone) are skipped.</p>
-          <input type="file" id="csvImport" accept=".csv,text/csv" onchange="importContactsCsv(this)">
-          <div id="csvImportMsg" style="font-size:12px;margin-top:6px;color:#aaa"></div>
-        </div>
       </div>
       <div class="panel">
         <h3 class="panel-title">Directory (<span id="contactCountLabel">0</span>)</h3>
@@ -721,12 +629,7 @@
             <option value="recent">Recently Added</option>
           </select>
         </div>
-        <div class="view-toggle" id="dirToggle">
-          <button data-m="cards" onclick="setDirMode('cards')">Cards</button>
-          <button data-m="table" onclick="setDirMode('table')">Table</button>
-        </div>
-        <div class="box-grid compact" id="contactCards"></div>
-        <div style="max-height:520px;overflow-y:auto;overflow-x:auto;" id="contactTableWrap">
+        <div style="max-height:520px;overflow-y:auto;overflow-x:auto;">
           <table>
             <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Time Zone</th><th>Occupation</th><th id="ownerColHead" style="display:none;">Owner</th><th>Touch</th></tr></thead>
             <tbody id="contactsTableBody"></tbody>
@@ -887,12 +790,6 @@
         </table>
       </div>
     </div>
-    <div class="panel" id="playbookAdmin" style="display:none;margin-top:18px;">
-      <h3 class="panel-title">Sales Playbook (Admin)</h3>
-      <p style="font-size:12px;color:#555;margin:0 0 8px;">Stored privately in Firestore, never in the public site files. Drives stages, follow-up cadence, email/text templates and opportunities. <span id="pb_status"></span></p>
-      <textarea id="pb_json" style="min-height:320px;font-family:monospace;font-size:12px;" placeholder="Paste gfi-playbook.json here"></textarea>
-      <button class="btn" onclick="savePlaybook(this)">Save Playbook</button>
-    </div>
   </section>
 
 </main>
@@ -917,30 +814,6 @@
 </div>
 
 <!-- At a Glance draggable panel -->
-<!-- Email Composer -->
-<div class="overlay" id="emailOverlay">
-  <div class="modal">
-    <div class="modal-head">
-      <h3 id="emailTitle">Email</h3>
-      <button class="close-x" onclick="closeEmail()">&times;</button>
-    </div>
-    <div class="modal-body">
-      <label>Template</label>
-      <div class="tpl-row" id="tplRow"></div>
-      <label>To</label><input type="email" id="em_to">
-      <label>Subject</label><input type="text" id="em_subject">
-      <label>Message</label><textarea id="em_body" style="min-height:200px;"></textarea>
-      <div class="checkbox-row"><input type="checkbox" id="em_followup" checked><label for="em_followup" style="margin:0;">Auto-set follow-up reminder in 3 days</label></div>
-      <div class="send-row">
-        <button class="btn" onclick="sendEmail('gmail', this)">Send via Gmail</button>
-        <button class="btn secondary" onclick="sendEmail('mailto', this)">Send via Mail App</button>
-      </div>
-      <p style="font-size:11px;color:#777;margin:10px 0 0;">Gmail sends from heritage.protection316@gmail.com. Opens a ready-to-send draft and logs it to this contact's history automatically.</p>
-    </div>
-  </div>
-</div>
-
-<!-- At a Glance draggable panel -->
 <div class="glance" id="glancePanel">
   <div class="glance-head" id="glanceHead">
     <span>At a Glance</span>
@@ -955,9 +828,13 @@
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
 <script>
 /* ============ MIGRATION SEED DATA (used once by admin on first login) ============ */
-const SEED_CONTACTS = []; // Contact book lives in Firestore (seeded once). Removed from code for privacy.
+const SEED_CONTACTS = [{"id": "c1", "recNum": "4", "name": "Alex Cota", "phone": "626-378-2401", "timezone": "PST", "age": "26-30", "dob": "", "email": "", "marital": "", "occupation": "Fire alarm installer", "children": "", "apptDate": "07/13/2024, Round- 2 7/28@ 3pm PST", "notes": "Very cool personality, willing to help, and has an open mind --- 03-12-25 Had trouble getting in touch. Sent iDecide link", "housing": ""}, {"id": "c2", "recNum": "5", "name": "Alex Kim", "phone": "760-780-9214", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "Service Manager Fire Alarm", "children": "", "apptDate": "", "notes": "Family Oriented, Detail Oriented, Very Intelligent 03-12-25 Had trouble getting in touch. Sent iDecide link, 5/22: good right now", "housing": ""}, {"id": "c3", "recNum": "6", "name": "Alex Krygsman", "phone": "760-840-0562", "timezone": "PST", "age": "21-25", "dob": "", "email": "", "marital": "", "occupation": "Video Editor and Marketing", "children": "", "apptDate": "1/10/25", "notes": "Funny, Very friendly, Outgoing ---- 1/10/25 Said he is busy and unable to meet with us at this time. *Let's Follow up in 3 months --- 03-12-25 We got in contact before, but he didn't keep the appointment. Sent iDecide link.", "housing": ""}, {"id": "c4", "recNum": "7", "name": "Alfredo Sandoval", "phone": "760-413-8556", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Does something in finance completed a design project for him Financial Consultant", "children": "", "apptDate": "10/1 - Called and went to VM. AD", "notes": "Intelligent, Very friendly, Family Oriented --- 03-12-25 Sent a message to reconnect", "housing": ""}, {"id": "c5", "recNum": "8", "name": "Amanda Keane", "phone": "760-449-7324", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "Unsure", "children": "", "apptDate": "", "notes": "Have a professional relationship from Morongo Casino Customer Service, Hard Working, friendly --- 03-12-25 Called and left a message to let me know if this number no longer belongs to Amanda", "housing": ""}, {"id": "c6", "recNum": "9", "name": "Amethyst Ocean", "phone": "7608987728", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Hilton", "children": "", "apptDate": "Disconnected number", "notes": "Worked with Amethyst at the Hilton in Desert Hot Springs Hardworking, Fun, Kind", "housing": ""}, {"id": "c7", "recNum": "10", "name": "Amin Ashraf", "phone": "909-800-2234", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Last known slots supervisor Morongo casino", "children": "", "apptDate": "10/1 - Called at 11: 00 am went to VM.. AD", "notes": "Customer service oriented, family oriented, hardworking --- 03-12-25 Called and left a message to let me know if this number no longer belongs to Amin --- 05-24-25 Called NA/LM", "housing": ""}, {"id": "c8", "recNum": "11", "name": "Analise Knight", "phone": "707-880-2575", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "Co-worker from Wulff Electric --- Currently doing book keeping for her moms accounting business 10/1", "children": "", "apptDate": "10/1 - Hit me up in May November through april is shot due to tax season is interested in supporting me. ad", "notes": "Friendly, caring, helpful --- 03-12-25 Acknowledged note to reach back out in May. Sent iDecide --- 5-24-25 Called NA", "housing": ""}, {"id": "c9", "recNum": "12", "name": "Anthony (Poppa)", "phone": "951-992-2058", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Realestate", "children": "", "apptDate": "", "notes": "Outgoing, Go-getter, Service Ofriented --- 03-12-25 Been missing each other. Sent iDecide link --- 03-19-25 Followed up waiting for a response. [1]", "housing": ""}, {"id": "c10", "recNum": "13", "name": "Anthony & (Summers)", "phone": "323-477-6998", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "Owns trucking company", "children": "", "apptDate": "10/1 Called, went to vm. AD Called me back appointment set for 10/12 at 1:30p", "notes": "Self starter, go-getter, customer service oriented --- 03-18-25 Reached out and sent iDeciide to get his thoughts on the Interactive Presentation. Follow up on 03-20-25", "housing": ""}, {"id": "c11", "recNum": "14", "name": "Anthony Corruthers", "phone": "619-279-1923", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "General Manager Hilton", "children": "", "apptDate": "10/1 Called, went to vm. AD", "notes": "Determine to succeed, hardworking, friendly", "housing": ""}, {"id": "c12", "recNum": "15", "name": "Anthony Lopez (AIL)", "phone": "626-340-9257", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "Worked in insurance company (AIL} American Income Life", "children": "", "apptDate": "10/1 Called, went to VM. AD", "notes": "Been a long time since I worked with Anthony and I am not sure he will remember me either. Worked together at American Income Life. Should be licenesed Life Agent. 11-2-24 - Called and spoke with Anthony. Very cheerful and upbeat. Is currently working with his Health Insurance license and is interested in working together some time in the future. --- 03-19-25 Sent the GFIdecide interactive", "housing": ""}, {"id": "c13", "recNum": "16", "name": "Anthony Sierra Ramirez", "phone": "916-604-0473", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Executive for one of the top pharmaceutical indusries in the US", "children": "", "apptDate": "", "notes": "Very Smart, Friendly, Educational --- Wifes Cousin. We have a lot of great motivational conversatioins, Investing etc. --- 03-19-25 Reached out to connect", "housing": ""}, {"id": "c14", "recNum": "17", "name": "April Aguilar/ Gonzalez", "phone": "909-567-4534", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Worked together at Morongo Casino", "children": "", "apptDate": "Wrong Number", "notes": "Friend from Morongo, Friendly, Loving, Seems to like helping People Currently works as a Rep for a Resort ---- 2-25-25: Just lost a friend on FB sent a message for her to send me a text since I don't have her number.", "housing": ""}, {"id": "c15", "recNum": "18", "name": "Armando Contractor", "phone": "951-826-1611", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Iron work contractor referred by Mr Alfaro", "children": "", "apptDate": "Sat 7/27 @ 8am: 1on1 (Church)", "notes": "Primary Language is Spanish. Helpful, Informative, Dedicated to Family Know him through Jose Alfaro --- 03-20-25 sent GFIdeicde --- 03-26-25 Sent GFIdecide (Spanish)", "housing": ""}, {"id": "c16", "recNum": "19", "name": "Ashley (Isaiah x GF)", "phone": "626-712-2519", "timezone": "PST", "age": "21-25", "dob": "", "email": "a.haydel2004@gmail.com", "marital": "", "occupation": "Life insurance Agent?? ------ Coaches a sport not sure if soccer or softball", "children": "", "apptDate": "", "notes": "Vibrant, Friendly, service oriented We spoke about a year ago of her interest of getting into Life Insurance, sounded like she was geetting into partnership with a company but I don't know how that went. She is my son's ex girlfriend, ----- a.haydel2004@gmail.com --- 10/24 phone number seems to be out of service. Will try to get a updated phone number", "housing": ""}, {"id": "c17", "recNum": "20", "name": "Atifah", "phone": "310-740-3077", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "Nutritionist worked side job with her @ Travis Matthew's", "children": "", "apptDate": "10/1 - Called and spoke to her --- Not available, but is willing to refer", "notes": "Friendly, Educational, Eager to help people live a healthier life-style Worked together with her at Travis Mathews Warehouse back in 2016 ---", "housing": ""}, {"id": "c18", "recNum": "21", "name": "Barbara LaGamba", "phone": "601-281-0249", "timezone": "EST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "HR department for Sedgwick Homes", "children": "", "apptDate": "", "notes": "Friendly,Loves Family, Works Hard Met Barbara in North Carolina at Sedgewick Homes Has a husband who she has to look after and has a small daughter or grand- daughter she is always involved with. She could take advantage of the business portion to make better money to take care of her husband or use some of our services. --- 03-20-25 sent GFIdecide --- 03-24-25 Watched the GFIdecide --- 03-26-25 Called N/A AD --- 06-25-25 Called NA/LM AD", "housing": ""}, {"id": "c19", "recNum": "22", "name": "Barry Bryant", "phone": "909-567-4597", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Friend/Family from shipmunk warehouse Not working, Wife working at Post Office", "children": "", "apptDate": "10/29: FTA @ 8am PST", "notes": "Funny, Friendly, Hard Working Has a medical issue preventing him from working full time. Takes care of his mom, and could use a business like this to bring income into hi home. Unmarried and has children --- 03-20-25 --- 03-26-25 Sent a Connection Message. He is interested in joining the business but has some health issues he is looking to clear up.", "housing": ""}, {"id": "c20", "recNum": "23", "name": "Belda Velasquez", "phone": "909-782-7059", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Former server from Morongo Casino", "children": "", "apptDate": "", "notes": "Havent spoken to her since 2015 or so. I believe her husband served in the military, not sure about any children --- 03-26-25 Called L/M to let me know if the number is still current. Belda responded, cold market. Connecting with her. --- 06-25-25 Called N/A", "housing": ""}, {"id": "c21", "recNum": "24", "name": "Ben Sandoval", "phone": "626-624-2472", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Single, helps his family, Gamer", "children": "", "apptDate": "", "notes": "06-25-25 Called N/A LM", "housing": ""}, {"id": "c22", "recNum": "25", "name": "Benny Perez", "phone": "951-534-7647", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Former slot attendant Morongo Casino", "children": "", "apptDate": "", "notes": "Friendly, family oriented, driven --- Called N/A", "housing": ""}, {"id": "c23", "recNum": "26", "name": "Berlyn (Cha Cha)", "phone": "626-841-1906", "timezone": "PST", "age": "26-30", "dob": "", "email": "", "marital": "", "occupation": "Works for city of LA", "children": "", "apptDate": "", "notes": "03-26-25 Called and she asked me to follow up next week when she returns from her trip. Is willing to support and jump on a zoom call --- 06-25-25 Called not off until 7pm. 9pm to tomorrow", "housing": ""}, {"id": "c24", "recNum": "27", "name": "Beth (Jk hair)", "phone": "951-595-9535", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Hair Beautician know from mother in laws hair salon", "children": "", "apptDate": "10/24/24 moved out of state Tennessee saiid she doesn't think she would be helpful to me. I tried asking what is she not interested in and she basically hung up on me not knowing what I am doing.", "notes": "Hardworker, Friendly, Service Oriented", "housing": ""}, {"id": "c25", "recNum": "28", "name": "Big Al", "phone": "951-318-9451", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Don't know about children/ makes T shirts", "children": "", "apptDate": "10/24/24 Called- tax account go follow up after tax season early May. Not saying.", "notes": "Friendly, Funny, Approachable --- 03-26-25 Called and he is in the middle of tax season. He said to follow up with him later in the month of April. Most likely after the 18th ot so. --- 06-25-25 Called and said he will call me right back 03:27p appointment set for Monday June 30th @ 3pm Worked foor Turbo tax in the past, hated it because limited to help people. Wants to get the word out to help people as well with Taxes. --- 11-04-25 Called to schedule an appointment to go over Business and see if there is a joint venture here. Scheduled to call on Wednesday 11-6- 25 to confirm date.Last time I will call and he will have to call me.", "housing": ""}, {"id": "c26", "recNum": "29", "name": "Bill Romano", "phone": "714-300-3434", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Usually holds a partner position", "children": "", "apptDate": "", "notes": "Friendly, Smart, Willing to Help --- 03-26-25 --- 06-25-25 Called N/A LM", "housing": ""}, {"id": "c27", "recNum": "30", "name": "Bill Romine", "phone": "951-581-1453", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Self Employed Contractor", "children": "", "apptDate": "10/1 - Has a friend in the business doing the same thing, looking to follow up in 6 months to see if anything has changed. Told him the carriers have been making modifiications to products that is worth looking into", "notes": "Have a personal relationship from my previous company Helped design a project for him --- 03-26-25 follow up next month. Previous notes said to follow up with him in 6 months.", "housing": ""}, {"id": "c28", "recNum": "31", "name": "Billy Bressler", "phone": "860-398-2787", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Bartender", "children": "", "apptDate": "", "notes": "Friendly, Go-Getter, Family Oriented --- 06-25-25 Called N/A LM Called back - Miranda is moving back to oklahoma not doing well financial.", "housing": ""}, {"id": "c29", "recNum": "32", "name": "Blendi", "phone": "951-255-1236", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Casino pit boss/table games", "children": "", "apptDate": "", "notes": "Smart, Driven, Customer Focused --- 06-25-25 Called N/A", "housing": ""}, {"id": "c30", "recNum": "33", "name": "Bobby Jackson", "phone": "951-452-0685", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "Independent Truck driver", "children": "", "apptDate": "", "notes": "Funny, Hardworking, Educator --- 06-25-25 Called, sent text appointment set for Thursday 06-26-25 @ 5pm ------- 11-04-25 Called and LM ---- 12/6/25 Would like to partner on a referral basis letting people know what he has, speaking to people about retirement and how people handle their money.", "housing": ""}, {"id": "c31", "recNum": "34", "name": "Brean Duncan", "phone": "707-761-3734", "timezone": "PST", "age": "36-40", "dob": "", "email": "brean.duncan@gmail.com", "marital": "", "occupation": "Electrical Engineer", "children": "", "apptDate": "", "notes": "Smart, Driven, Funny brean.duncan@gmail.com --- 06-25-25 Called N/A", "housing": ""}, {"id": "c32", "recNum": "35", "name": "Brent Cooper", "phone": "714-865-5688", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Sales and Service Specialist West Coast Fire /special needs daughter", "children": "", "apptDate": "", "notes": "Funny, Approahcable, Hardworking --- 06-25-25 Called,", "housing": ""}, {"id": "c33", "recNum": "36", "name": "Brett Massip", "phone": "714-262-9138", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Lead Sales Engineer (Eaton)", "children": "", "apptDate": "", "notes": "Funny, Approahcable, solutions provide mentality", "housing": ""}, {"id": "c34", "recNum": "37", "name": "Brian Eller", "phone": "336-703-8971", "timezone": "EST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Estimator -- SedgeWick Homes LLC North Carolina", "children": "", "apptDate": "", "notes": "Smart, Friendly, Church and Family Oriented --- Met Brian when I worked for Sedgewick Homes as a designer in North Carolina --- 06-25-25 Called N/A LM", "housing": ""}, {"id": "c35", "recNum": "38", "name": "Brian Pearson", "phone": "951-315-0838", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Not sure about kids/casino f&b director", "children": "", "apptDate": "", "notes": "Hard Working, Family Oriented, Smart --- 06-25-25 Called N/A", "housing": ""}, {"id": "c36", "recNum": "39", "name": "Brittany McDonnell", "phone": "909-708-0021", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "Bartending", "children": "", "apptDate": "", "notes": "Bubbly, Funny, Social Butterfly ------- Know her from Morongo Casino --- 06-25-25 Called not at the moment. Gfidecide", "housing": ""}, {"id": "c37", "recNum": "40", "name": "Bro. Andrew Haskins", "phone": "909-295-5506", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "Realestate", "children": "", "apptDate": "", "notes": "Funny, Driven, Family Oriented --- 03-11-25 spoke to him and and has a couple clients who are curious, and told them he will get back with them after tax season. Give him a week to get info with clients. Scheduled follow up with him for 3-19-25 to discuss further --- 03-18-25 canceled my meeting with him and he said he is busy and won't be available until april. Sorry, but keep it pushing. He will have to hit me up when he needs me. --- 06-25-25 Called N/A LM. --- 12/22/25 Text Andre and he is not interested in getting license at this point [2]", "housing": ""}, {"id": "c38", "recNum": "41", "name": "Bro. Jordon Salas **", "phone": "951-205-4118", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Church/Banking?", "children": "", "apptDate": "11/14/25 08:00a", "notes": "Faith, Funny, Helping mentality --- 06-25-25 gets off work at 6pm works in accounting --- 11-04-25 Called and LM", "housing": ""}, {"id": "c39", "recNum": "42", "name": "Broc Armbruster", "phone": "714-852-8901", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Fire Alarm Sales Rep", "children": "", "apptDate": "", "notes": "Hardworking, Familyy Oriented, Approachable ------- Know from my current fire alarm Company PyroComm --- Uninterested in the business --- 06-25-25 Called N/A LM", "housing": ""}, {"id": "c40", "recNum": "43", "name": "Brother Joe", "phone": "951-502-6767", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c41", "recNum": "44", "name": "Carlos (Cielo)", "phone": "951-233-4039", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c42", "recNum": "45", "name": "Carol Perry", "phone": "626-705-4939", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c43", "recNum": "47", "name": "Caroline Villasante", "phone": "951-380-9226", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c44", "recNum": "48", "name": "Cat (AIL)", "phone": "909-362-7037", "timezone": "PST", "age": "", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c45", "recNum": "49", "name": "Cedar Lanmon", "phone": "951-208-5495", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c46", "recNum": "50", "name": "Cesar (Elvira)", "phone": "909-910-6136", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c47", "recNum": "51", "name": "Chad Fiscus", "phone": "909-810-7359", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c48", "recNum": "52", "name": "Charmayne Keys", "phone": "951-484-9883", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c49", "recNum": "53", "name": "Chef Derrick", "phone": "951-733-0137", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c50", "recNum": "54", "name": "Chris Amis", "phone": "951-378-0178", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c51", "recNum": "56", "name": "Chris Royal", "phone": "909-709-0894", "timezone": "EST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c52", "recNum": "57", "name": "Christopher (Chris) McQueen", "phone": "702-472-1199", "timezone": "PST", "age": "40's", "dob": "", "email": "johnsjimmy957@gmail.com", "marital": "", "occupation": "Warehouse associate", "children": "", "apptDate": "03/20 @3pm", "notes": "God Fearing, Friendly, Open Minded Know from high school Operates (Bubbas & Bibles) social media platform Funny, caring of personal development, focused johnsjimmy957@gmail.com --- 02-25-25 Sent iDecide --- 03-19-25 Chris responded with wanting to learn more about what we do. --- 09-26-25 Passed Away", "housing": ""}, {"id": "c53", "recNum": "58", "name": "Colleen Le", "phone": "949-394-0809", "timezone": "PST", "age": "26-30", "dob": "", "email": "", "marital": "", "occupation": "Administrative Assistant --- West Coast Fire Inc", "children": "", "apptDate": "3/20: not open at the time, but is open to reaching out to Aaron when she's looking to change jobs.", "notes": "Giving, Hard worker, Friendly, Smart, Family Oriented ---- Met Colleen at West Coast Fire Inc.", "housing": ""}, {"id": "c54", "recNum": "59", "name": "Cousin Jessie [3]", "phone": "323-606-3423", "timezone": "PST", "age": "80's", "dob": "", "email": "", "marital": "", "occupation": "I believe self employed", "children": "", "apptDate": "", "notes": "Big Heart, Community Helper, Strong Faith --- Marcus says to have an FNA so she can be a source of referrals", "housing": ""}, {"id": "c55", "recNum": "60", "name": "Cousin Norman Davis", "phone": "954-225-2523", "timezone": "EST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Former Enineer US NAVY", "children": "", "apptDate": "", "notes": "Approachable, Family Oriented, Loves his country --- 10/24/24 Danny F called, no answer. I called 4:37pm vm. Cousin called back, and set up an appointment for tomorrow 10/25/24 @ 12pm PST", "housing": ""}, {"id": "c56", "recNum": "61", "name": "Dalton Ammon [4]", "phone": "714-309-9805", "timezone": "PST", "age": "26-30", "dob": "", "email": "", "marital": "", "occupation": "Office Manager --- West Coast Fire Inc", "children": "", "apptDate": "", "notes": "Smart, Driven, Hard working --- Met at West Coast fire Inc. --- 03-20-24 Let it cool before reaching out since we just spoke to Colleen Le", "housing": ""}, {"id": "c57", "recNum": "62", "name": "Dan Clark [5]", "phone": "909-720-0285", "timezone": "EST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "Retired", "children": "", "apptDate": "USE GFI DECIDE!!!!!!", "notes": "Friendly, Helpful, Smart --- Gave me my first chance at working for myself with AutoCAD for Pest Control. Met at Able Storage Moreno Valley --- Send GFIDecide so he can be a source of referrals", "housing": ""}, {"id": "c58", "recNum": "63", "name": "Dan Saechang (Chicken List) [6]", "phone": "951-553-6872", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Executive Chef --- Morongo Casino Resort", "children": "", "apptDate": "CHICKEN LIST!!!", "notes": "Driven, Hardworking, Passionate --- Former Boss at Casino Morongo", "housing": ""}, {"id": "c59", "recNum": "64", "name": "Dan Scherneck (Chicken List)", "phone": "909-721-0497", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "Former Owner West Coast Fire Inc", "children": "", "apptDate": "", "notes": "Friiendly, Driven, Hardworking --- Consider Dan a friend we worked well together and I can come back to work for him with open arms ---", "housing": ""}, {"id": "c60", "recNum": "65", "name": "Dani Gates", "phone": "951-440-6163", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "Safety & Risk Management Morongo Casino", "children": "", "apptDate": "", "notes": "Friendly, ammazing, Service Oriented --- Dani is a wonderful woman, met her at Morongo Casino", "housing": ""}, {"id": "c61", "recNum": "66", "name": "Danielle Soto", "phone": "951-233-2557", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "Works for the City Council", "children": "", "apptDate": "", "notes": "Vibrant, Hardworking, Driven --- Best friends Sister. Not entirely sure which city she is part of council for", "housing": ""}, {"id": "c62", "recNum": "67", "name": "Darnell Russell", "phone": "951-722-2647", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "Post office", "children": "", "apptDate": "", "notes": "Comedy Personality, Family Oriented, Amazing Person ---- Worked with him at Casino Morongo Food and Beverage --- 12/18/24 texted Darnell to cathc up and looking to set an appointment for an overview of what we do to educate families. Respectfully declined to speak with me. Still looking for a chance to speak with him as a referral but the ball is in his court. ***Moving on***", "housing": ""}, {"id": "c63", "recNum": "68", "name": "David Dreager", "phone": "916-220-4508", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Self Employed Contractor", "children": "", "apptDate": "", "notes": "Driven, Family Oriented, Service Oriented --- Met David through my wife's cousin Isabel Dreager he may remeber me, but he knows his wiifes family", "housing": ""}, {"id": "c64", "recNum": "69", "name": "David Embers", "phone": "951-563-3003", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "Not sure of employment Has his general contractors license", "children": "", "apptDate": "10/5 @ 11:30am. AD", "notes": "Kind, Helpful, Driven", "housing": ""}, {"id": "c65", "recNum": "70", "name": "Dawn Ramirez", "phone": "714-351-8733", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Lead Generation Admin --- ICP Building Solutions", "children": "", "apptDate": "", "notes": "Friendly, Entreprenuer, Family Oriented ---- Fina Ramirez Wife/ our cousin", "housing": ""}, {"id": "c66", "recNum": "71", "name": "Debbie (from dollar tree)", "phone": "951-522-3986", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Retired", "children": "", "apptDate": "", "notes": "Sweet, helpful, friendly Met at dollar tree a couple years ago Enjoys gardening and we bonded over it --- 11/6/24 Made contact to rebuild the relationship", "housing": ""}, {"id": "c67", "recNum": "72", "name": "Delwin Bolton", "phone": "951-897-1213", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "Safety Office --- Morongo Casino", "children": "", "apptDate": "", "notes": "Friendly, Fun, Hardworking --- Delwin and I worked as Bar Backs together at Morongo Casion We share art tips on social media from time to time", "housing": ""}, {"id": "c68", "recNum": "73", "name": "Derek Allen", "phone": "951-229-1244", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "Former Chef --- Morongo Casino", "children": "", "apptDate": "", "notes": "Customer Service Oriented, Friendly, Passionate --- Met Chef Derek at Morongo, workked under his direction as Buffet Supervisor", "housing": ""}, {"id": "c69", "recNum": "74", "name": "Dj super Mario B", "phone": "909-518-1844", "timezone": "PST", "age": "40's", "dob": "", "email": "supermario420@aol.com", "marital": "", "occupation": "Disc Jockey", "children": "", "apptDate": "Mailbox Full", "notes": "Very cool, helps people, go getter ------- supermario420@aol.com", "housing": ""}, {"id": "c70", "recNum": "75", "name": "Earl Webb", "phone": "951-321-9191", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Self Employed EW-Webb Engineering", "children": "", "apptDate": "", "notes": "Detail Oriented, customer service oriented, family oriented", "housing": ""}, {"id": "c71", "recNum": "76", "name": "Ed Black", "phone": "951-961-0555", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "IT Manager and Project Manager --- ICS Inc.", "children": "", "apptDate": "", "notes": "Funny, Family Oriented, Hardworking --- Met Ed at ICS and kicked it off. I was a Systems designer for this company 2018 -2020", "housing": ""}, {"id": "c72", "recNum": "78", "name": "Ed Cadle", "phone": "831-595-1960", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Project Manager for Electrical Company", "children": "", "apptDate": "9-30-25", "notes": "Down to Earth, MArch to beat of own drum, Hard Working ---- 11/6/24 Called: VM ---- Worked With Ed for Wulff Electric in Northern California. I was a lighting controls specialist for this company 9-29-25 Interested in making additional income ---", "housing": ""}, {"id": "c73", "recNum": "79", "name": "Efrain martinez", "phone": "951-772-3377", "timezone": "PST", "age": "40's", "dob": "", "email": "Efrain@cal-safety.org", "marital": "", "occupation": "Self Employed Fire Alarm Industry", "children": "", "apptDate": "", "notes": "Hardworking, Dedicated, Detailed ----- Efrain@cal-safety.org", "housing": ""}, {"id": "c74", "recNum": "80", "name": "Elliot Kim", "phone": "818-321-4243", "timezone": "PST", "age": "50's", "dob": "", "email": "ekim1234@gmail.com", "marital": "", "occupation": "Self Employed Engineer", "children": "", "apptDate": "Barely Speaks English", "notes": "Detailed oriented, focused, go getter Hire him to perform engineering & calcs for my clients ---- ekim1234@gmail.com", "housing": ""}, {"id": "c75", "recNum": "81", "name": "Elliot Kim", "phone": "818-321-4243", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "Structural Engineer --- AtoZ Engineering", "children": "", "apptDate": "", "notes": "Driven, Hardworking, Customer Service --- Elliot is former plan check engineer for the city of LA. I met Elliot through need for engineering. Hired him and the other engineers for engineering services.", "housing": ""}, {"id": "c76", "recNum": "82", "name": "Eloy Medina", "phone": "909-549-9457", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Project Manager --- ICS Inc.", "children": "", "apptDate": "", "notes": "Approachable, Hardworking, Family Oriented --- Met Eloy at ICS service. I was the designer who designed his projects for install. 2018 -2020 --- 9-28-30 Sent text message to sit down with him on what I do and be a possible referral source.", "housing": ""}, {"id": "c77", "recNum": "83", "name": "Eric Batts", "phone": "951-807-5650", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c78", "recNum": "84", "name": "Eric Calderon", "phone": "909-554-0399", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c79", "recNum": "85", "name": "Eric Lopez", "phone": "909-361-9215", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c80", "recNum": "86", "name": "Eric Nelson [7]", "phone": "512-760-0894", "timezone": "MST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c81", "recNum": "87", "name": "Eric White", "phone": "951-906-5750", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c82", "recNum": "88", "name": "Erica Surface", "phone": "909-240-6105", "timezone": "PST", "age": "", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c83", "recNum": "89", "name": "Erik Broten", "phone": "909-286-7569", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c84", "recNum": "90", "name": "Erik Martinez", "phone": "760-780-8936", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c85", "recNum": "91", "name": "Esther Bernal", "phone": "951-660-5193", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c86", "recNum": "92", "name": "Farid Wahab", "phone": "916-298-4717", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c87", "recNum": "93", "name": "Felipe Fregoso", "phone": "626-264-7222", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c88", "recNum": "94", "name": "Fina Ramirez", "phone": "951-595-6389`", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c89", "recNum": "95", "name": "Fuasto Cordova", "phone": "760-782-7226", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c90", "recNum": "96", "name": "Gabby Candelerio", "phone": "9512145982", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c91", "recNum": "97", "name": "Gabe Falls", "phone": "828-405-3056", "timezone": "EST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c92", "recNum": "98", "name": "Gabriel Canchola", "phone": "760-699-4447", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c93", "recNum": "100", "name": "Genesis Jenesaisquoi", "phone": "310-579-5422", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c94", "recNum": "101", "name": "Genesis Jenesaisquoi", "phone": "310-579-5422", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c95", "recNum": "102", "name": "Gev Yanukyan", "phone": "818-568-6448", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c96", "recNum": "103", "name": "Gino Panzardi", "phone": "951-473-9118", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c97", "recNum": "104", "name": "Glady's Mendez", "phone": "909-420-5759", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c98", "recNum": "105", "name": "Glyness Hidalgo", "phone": "951-807-5851", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c99", "recNum": "106", "name": "Greg Hacker", "phone": "626-824-2362", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c100", "recNum": "107", "name": "Gus Avila", "phone": "951-675-2828", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c101", "recNum": "108", "name": "Gwen Vigil", "phone": "714-745-4772", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c102", "recNum": "109", "name": "Halleh Samavati", "phone": "818-422-8441", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c103", "recNum": "110", "name": "Haydee Burrola", "phone": "323-568-9364", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c104", "recNum": "111", "name": "Hector Navarro", "phone": "714-989-3104", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c105", "recNum": "112", "name": "Hector Tapia Sr.", "phone": "951-255-5439", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c106", "recNum": "113", "name": "Helen Nguyen", "phone": "909-809-0974", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c107", "recNum": "114", "name": "Isaac Rodriguez", "phone": "909-264-5631", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c108", "recNum": "115", "name": "Isabel Sierra", "phone": "916-295-7584", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c109", "recNum": "116", "name": "Ismael Tajeda", "phone": "909-904-6708", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c110", "recNum": "117", "name": "Ivan Zenteno", "phone": "951-224-7926", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c111", "recNum": "118", "name": "Jack Rangel [8]", "phone": "951-823-3162", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c112", "recNum": "119", "name": "Jackson Thome", "phone": "714-858-5831", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c113", "recNum": "120", "name": "Jade Vibar", "phone": "626-391-9601", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c114", "recNum": "121", "name": "Jai Mack", "phone": "336-230-3667", "timezone": "CST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c115", "recNum": "122", "name": "Jaime Duran", "phone": "951-492-5099", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c116", "recNum": "123", "name": "Jalyssa Duchane", "phone": "909-716-5877", "timezone": "PST", "age": "26-30", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c117", "recNum": "124", "name": "James B", "phone": "909-219-0952", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c118", "recNum": "125", "name": "James Hallaway", "phone": "951-313-6191", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c119", "recNum": "126", "name": "James Hare", "phone": "909-838-6285", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c120", "recNum": "127", "name": "Jamie Darmody", "phone": "279-202-8251", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c121", "recNum": "128", "name": "Janee McEaly Angulo", "phone": "951-522-2045", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c122", "recNum": "129", "name": "Jessie Kelley", "phone": "562-250-7659", "timezone": "PST", "age": "26-30", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c123", "recNum": "130", "name": "Jesus Shongwe", "phone": "760-802-1046", "timezone": "PST", "age": "21-25", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c124", "recNum": "131", "name": "June Ward", "phone": "951-663-8421", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c125", "recNum": "132", "name": "Kaitlyn Longhorns", "phone": "714-656-5619", "timezone": "PST", "age": "21-25", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c126", "recNum": "133", "name": "Kevin Dahl", "phone": "562-556-9849", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c127", "recNum": "134", "name": "Kurt Rennels", "phone": "661-510-6907", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c128", "recNum": "135", "name": "Mariella Ledesma", "phone": "951-543-6091", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c129", "recNum": "136", "name": "Matt Huebert", "phone": "702-400-7001", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c130", "recNum": "137", "name": "Nicci Rickenbaker", "phone": "951-385-1347", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c131", "recNum": "138", "name": "Pastor Art Tilman", "phone": "323-216-3991", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c132", "recNum": "139", "name": "Renauld Fuller", "phone": "951-703-9708", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c133", "recNum": "140", "name": "Richard Herman", "phone": "951-259-2851", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c134", "recNum": "141", "name": "Rick", "phone": "951-334-3260", "timezone": "CST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c135", "recNum": "142", "name": "Rick Hernandez", "phone": "909-441-8654", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c136", "recNum": "143", "name": "Rick Jackson", "phone": "951-259-4625", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c137", "recNum": "144", "name": "Rick wood", "phone": "714-923-8085", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c138", "recNum": "145", "name": "Roberta Evans", "phone": "951-322-2621", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c139", "recNum": "146", "name": "Rosalinda Zacharias", "phone": "909-714-0546", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c140", "recNum": "147", "name": "Stepahie Travizo", "phone": "323-612-9815", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Real Estate", "children": "", "apptDate": "", "notes": "Go-Getter, Great Designer, Beutiful energy Husband is already in GFI business", "housing": ""}, {"id": "c141", "recNum": "148", "name": "Tac Vong", "phone": "909-815-3665", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Partner with Mighty Development", "children": "", "apptDate": "", "notes": "Helpful Personality, Family Oriented, Driven --- Met in storage business, kept contaact about once a year since 2009 One of the most driven people I have met. Successful in property development, overall very smart person.", "housing": ""}, {"id": "c142", "recNum": "149", "name": "Tarrah (Tay-rah) Amyx", "phone": "208-422-4788", "timezone": "MST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Contractor", "children": "", "apptDate": "", "notes": "Friendly, Hardworking, Go-Getter ___ 9-6-25 - Called, Paying for his wedding alone Car problems in repair", "housing": ""}, {"id": "c143", "recNum": "150", "name": "Teo (The Terminator)", "phone": "951-522-8238", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Realestate", "children": "", "apptDate": "", "notes": "Funny, Hardworking, Service Oriented --- 03-08-25 Sent a message on the interractive. Need to follow up with a call to see if the number is still in service. [11]", "housing": ""}, {"id": "c144", "recNum": "151", "name": "Tio Richard", "phone": "951-489-9810", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Trick driver? / family", "children": "", "apptDate": "", "notes": "03-08-25 Reached out via text that we need to sit down", "housing": ""}, {"id": "c145", "recNum": "152", "name": "Todd Newland", "phone": "909-205-2289", "timezone": "CST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Project Executive", "children": "", "apptDate": "", "notes": "Amazing Person/Character/ Family Oriented, Driven ---- Designed business renovation project before he moved", "housing": ""}, {"id": "c146", "recNum": "153", "name": "Tony Arzu", "phone": "619-972-1423", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "Senior Project Manager -- Solar Turbines", "children": "", "apptDate": "", "notes": "Driven, Family Oriented, Approachable --- Ex-Brother in law", "housing": ""}, {"id": "c147", "recNum": "154", "name": "Victor Rodriguez", "phone": "760-413-5417", "timezone": "PST", "age": "36-40", "dob": "", "email": "victor_rodriguez90@aol.com", "marital": "", "occupation": "Former Morongo Food and Beverage Shift Manager", "children": "", "apptDate": "3/19: Called, fulltime job, business owner, 4 kids (newborn), want more but feels he don't have time to take on another venture, sent GFIDecide.", "notes": "Funny, Driven, Family Oriented ---- Worked with him at Casino Morongo Food and Beverage ---- called 11/6/24 went VM, called back willing to look at the business. Very busy. Has a side business and doesn't want to keep working for someone. Doesn't see his wife often due to conflicting schedules and does want time back; sent email invitation to sit with me in the next 1-2 days email: victor_rodriguez90@aol.com", "housing": ""}, {"id": "c148", "recNum": "155", "name": "Victor Sepulveda", "phone": "951-306-8194", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Former Morongo Food and Beverage Shift Manager", "children": "", "apptDate": "", "notes": "Awesome Leadership, Family Oriented, Friendly ---- Worked with him at Casino Morongo Food and Beverage", "housing": ""}, {"id": "c149", "recNum": "156", "name": "Viet Tran", "phone": "714-654-4326", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Owner of ZeroUV company Huntington Beach", "children": "", "apptDate": "", "notes": "Very friendly, Driven hard worker, Family Oriented", "housing": ""}, {"id": "c150", "recNum": "157", "name": "Wattana Srisoopan", "phone": "951-769-2223", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "Self Employed -- Owner of Beauty Salon", "children": "", "apptDate": "", "notes": "Hospitable, Service Oriented, Driven --- Speakes english but native language is Thai Ex-Mother-N--Law Know a lot of people and loves me", "housing": ""}, {"id": "c151", "recNum": "158", "name": "Colton Webb", "phone": "949-632-5590", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "Business Development Manager", "children": "", "apptDate": "", "notes": "Hard Working, Approachable, Family Man", "housing": ""}, {"id": "c152", "recNum": "159", "name": "Randy (New Contact)", "phone": "951-310-9387", "timezone": "PST", "age": "26-30", "dob": "", "email": "", "marital": "", "occupation": "Truck Driver", "children": "", "apptDate": "", "notes": "Well Spoken, Hard Working, Easy to Talk to --- 03-17-25 Met at corner store. Wife is looking for work. From Mexico. He has dreams he wants to achieve.", "housing": ""}, {"id": "c153", "recNum": "160", "name": "Aaron (New Contact)", "phone": "424-431-7823", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "Project Engineer", "children": "", "apptDate": "Spoke with him after GFIDecide input, says disatisfied, but good with his job,", "notes": "Well Spoken, Hard Working, Easy to talk to --- 03-14-25 Sent iDecide and is interested in finding out if he is a good fit. Need to put in front of Marcus. --- 06-25-25 Called asked me to call back in an hour 3:18pm", "housing": ""}, {"id": "c154", "recNum": "161", "name": "Maria McNeil", "phone": "951-892-6088", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c155", "recNum": "162", "name": "Richy (New Contact)", "phone": "661-884-2879", "timezone": "PST", "age": "21-25", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c156", "recNum": "163", "name": "Jay Justin Clabo (New Contact)", "phone": "714-757-1538 (Work)", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c157", "recNum": "164", "name": "Anthony Islas (New Contact)", "phone": "951-556-7314", "timezone": "PST", "age": "21-25", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c158", "recNum": "165", "name": "Christian Pace (New Contact)", "phone": "949-550-8137", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c159", "recNum": "166", "name": "Lisa Rodriguez", "phone": "", "timezone": "PST", "age": "", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c160", "recNum": "167", "name": "Gwen Jackson", "phone": "", "timezone": "PST", "age": "", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c161", "recNum": "168", "name": "Alik Konovalenko", "phone": "", "timezone": "PST", "age": "", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c162", "recNum": "169", "name": "Elma Leal", "phone": "", "timezone": "PST", "age": "", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c163", "recNum": "170", "name": "Roger T Fritz", "phone": "", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c164", "recNum": "171", "name": "Kelly Kruse", "phone": "", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c165", "recNum": "172", "name": "Gene Burke", "phone": "", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c166", "recNum": "173", "name": "Steve Chacon", "phone": "", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c167", "recNum": "174", "name": "Christina Sears (Cousin)", "phone": "504-249-0173", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c168", "recNum": "175", "name": "Renee Mansfield", "phone": "470-419-4778", "timezone": "EST", "age": "", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c169", "recNum": "1", "name": "Adam Kueneman", "phone": "909-963-3665", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c170", "recNum": "2", "name": "Adam Vigil (Chicken List)", "phone": "714-345-6602", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c171", "recNum": "3", "name": "Adrienne Malek (Chicken List)", "phone": "951-837-5959", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c172", "recNum": "172", "name": "Jayden Knighten", "phone": "702-544-8413", "timezone": "PST", "age": "21-25", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c173", "recNum": "173", "name": "Miguel Gallegos", "phone": "909-402-5158", "timezone": "PST", "age": "40's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c174", "recNum": "174", "name": "Brandon Diaz", "phone": "818-720-9288", "timezone": "PST", "age": "21-25", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c175", "recNum": "175", "name": "Paul ASRV", "phone": "858-260-1224", "timezone": "PST", "age": "21-25", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c176", "recNum": "176", "name": "Denise (Spectrum Rep)", "phone": "714-486-5365", "timezone": "PST", "age": "26-30", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c177", "recNum": "177", "name": "Gabriel (Contractor)", "phone": "951-530-2661", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c178", "recNum": "178", "name": "Greg Kern", "phone": "909-471-4530", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c179", "recNum": "179", "name": "Jesus Macias", "phone": "714-574-6208", "timezone": "PST", "age": "31-35", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c180", "recNum": "180", "name": "Cristian Anguano", "phone": "909-485-3209", "timezone": "PST", "age": "26-30", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c181", "recNum": "181", "name": "Victor Bombay", "phone": "323-608-4084", "timezone": "PST", "age": "36-40", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c182", "recNum": "182", "name": "Javi Vasquez", "phone": "951-464-1795", "timezone": "PST", "age": "26-30", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c183", "recNum": "183", "name": "Nancy Law", "phone": "909-437-7859", "timezone": "PST", "age": "50's", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}, {"id": "c184", "recNum": "184", "name": "Theron Cook", "phone": "951-385-2338", "timezone": "PST", "age": "60\"s", "dob": "", "email": "", "marital": "", "occupation": "", "children": "", "apptDate": "", "notes": "", "housing": ""}];
 
-const IMPORT_BATCH_LINKEDIN_1 = { id: 'linkedin_2026_07_07', contacts: [], messages: [] }; // Already in Firestore.
+const IMPORT_BATCH_LINKEDIN_1 = {
+  id: 'linkedin_2026_07_07',
+  contacts: [{"name": "Jacob Almada", "phone": "", "email": "jacob.almada@icloud.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "Joseph Johnson", "phone": "", "email": "josephs.johnson@outlook.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "Marcus Martinez", "phone": "", "email": "Martinezmarcus1309@yahoo.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "Angela Sousa", "phone": "", "email": "asousa@gia.edu", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": "I will keep you in mind for others who might need your services."}, {"name": "Corey James, CPTD\u2122", "phone": "", "email": "corey.james@lewismc.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "Maria Cristina", "phone": "", "email": "mariacrm2011@hotmail.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "Kevin Palma", "phone": "5597994495", "email": "kevin.palma@sbcglobal.net", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "Jeanne Uwanyiligira", "phone": "", "email": "jeanneuwanyiligira8@gmail.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "Jan Weng", "phone": "", "email": "Jan.Weng2017@gmail.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "Michael Newkirk", "phone": "909-660-9920", "email": "michaelrnewkirk@gmail.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "Diane Webster", "phone": "", "email": "", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": "Very happy where she works and does not have an interest in pursuing other opportunities at this time."}, {"name": "Kevin Johnson", "phone": "", "email": "kevin.johnson@lewismc.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "Oscar Figueredo", "phone": "+13213141385", "email": "klbssrvsllc@gmail.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": "At the same time, time is the most valuable asset for me. If this is something where I can genuinely learn, grow, and create value without losing focus on my main project, then it\u2019s worth exploring."}, {"name": "Jonathan McCarthy", "phone": "5087834939", "email": "firesafetymass@gmail.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": ""}, {"name": "James Tidwell", "phone": "949-678-9977", "email": "gkyxdfhddq@privaterelay.appleid.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": "Appreciate the kind words, yes I\u2019m open to a conversation very busy today but am pretty free tomorrow."}, {"name": "Steven Torre", "phone": "7148839772", "email": "steventorre@gmail.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": "thanks for checing in, I am actually no longer looking for new roles at this time, as something has shifted with my current role. Thanks, Steven"}, {"name": "Cynthia Simas", "phone": "", "email": "cajs1372@gmail.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": "Hello Aaron, I apologize for the delayed response. I have been dealing with my mother\u2019s health issues. I will have to hold off for a bit until I get her back on track. Sorry. 3/10/26"}, {"name": "Idonis Now", "phone": "9096306070", "email": "Idonis.garcia@icloud.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": "Open to work banner 7/7/26, Yes, I\u2019m open to it"}, {"name": "Wendy Baca, GSP, RSO", "phone": "", "email": "wendyleannebaca@gmail.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": "1/6/26 Aaron, my apologies, for not getting back to you sooner on this. I would like more information?And looking forward to having a professional conversation about your company. Thank you"}, {"name": "Jonny Frandsen", "phone": "", "email": "jonxallendesign@gmail.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": "2/3/26 I have some time tomorrow actually, I got a day off in-lieu of the superbowl coming up. Do you have time tomorrow?"}, {"name": "Theron Lewis", "phone": "", "email": "trlewis01@yahoo.com", "marital": "", "housing": "", "occupation": "", "children": "", "age": "", "dob": "", "timezone": "", "notes": "1/6/26 Happy New Year my friend! What does this entail?"}],
+  messages: [{"contact": "Jacob Almada", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Joseph Johnson", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Marcus Martinez", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Angela Sousa", "channel": "LinkedIn", "content": "I will keep you in mind for others who might need your services.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Corey James, CPTD\u2122", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Maria Cristina", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Kevin Palma", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Jeanne Uwanyiligira", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Jan Weng", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Michael Newkirk", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Diane Webster", "channel": "LinkedIn", "content": "Very happy where she works and does not have an interest in pursuing other opportunities at this time.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Kevin Johnson", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Oscar Figueredo", "channel": "LinkedIn", "content": "At the same time, time is the most valuable asset for me. If this is something where I can genuinely learn, grow, and create value without losing focus on my main project, then it\u2019s worth exploring.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Jonathan McCarthy", "channel": "LinkedIn", "content": "LinkedIn connection \u2014 imported, no reply logged yet.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "James Tidwell", "channel": "LinkedIn", "content": "Appreciate the kind words, yes I\u2019m open to a conversation very busy today but am pretty free tomorrow.", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Steven Torre", "channel": "LinkedIn", "content": "thanks for checing in, I am actually no longer looking for new roles at this time, as something has shifted with my current role. Thanks, Steven", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Cynthia Simas", "channel": "LinkedIn", "content": "Hello Aaron, I apologize for the delayed response. I have been dealing with my mother\u2019s health issues. I will have to hold off for a bit until I get her back on track. Sorry. 3/10/26", "agenda": false, "ts": "2026-03-10T12:00:00"}, {"contact": "Idonis Now", "channel": "LinkedIn", "content": "Open to work banner 7/7/26, Yes, I\u2019m open to it", "agenda": false, "ts": "2026-07-07T12:00:00"}, {"contact": "Wendy Baca, GSP, RSO", "channel": "LinkedIn", "content": "1/6/26 Aaron, my apologies, for not getting back to you sooner on this. I would like more information?And looking forward to having a professional conversation about your company. Thank you", "agenda": false, "ts": "2026-01-06T12:00:00"}, {"contact": "Jonny Frandsen", "channel": "LinkedIn", "content": "2/3/26 I have some time tomorrow actually, I got a day off in-lieu of the superbowl coming up. Do you have time tomorrow?", "agenda": false, "ts": "2026-02-03T12:00:00"}, {"contact": "Theron Lewis", "channel": "LinkedIn", "content": "1/6/26 Happy New Year my friend! What does this entail?", "agenda": false, "ts": "2026-01-06T12:00:00"}]
+};
 
 /* ============ FIREBASE INIT ============ */
 const firebaseConfig = {
@@ -976,7 +853,7 @@ const db = firebase.firestore();
    Populated live by Firestore onSnapshot listeners. Every render function
    reads from this — nothing here is the source of truth, Firestore is. */
 let state = {
-  contacts: [], appointments: [], messages: [], tasks: [], users: [], leads: [],
+  contacts: [], appointments: [], messages: [], tasks: [], users: [],
   currentUser: null,  // { uid, name, email, role }
   viewAsUid: null      // admin-only: when set, dashboard/CRUD act as this team member
 };
@@ -1158,21 +1035,6 @@ function attachListeners(){
   bindCollection('appointments','appointments');
   bindCollection('messages','messages');
   bindCollection('tasks','tasks',[['assignee', uid]]);
-  if(isAdmin){
-    unsubscribers.push(db.collection('leads').onSnapshot(snap=>{
-      state.leads = snap.docs.map(d=>Object.assign({id:d.id}, d.data()));
-      onDataChanged();
-    }, err=>console.warn('Leads listener:', err.message)));
-  }
-  const showLeads = isAdmin ? '' : 'none';
-  ['leadsTabBtn','leadsDueTile'].forEach(i=>{ const el=document.getElementById(i); if(el) el.style.display = showLeads; });
-  unsubscribers.push(db.collection('playbook').doc('main').onSnapshot(d=>{
-    try{ state.playbook = d.exists ? JSON.parse(d.data().json) : null; }catch(e){ state.playbook = null; console.warn('Playbook JSON invalid', e); }
-    onDataChanged();
-    if(document.getElementById('contactOverlay').classList.contains('active')){
-      const id = document.getElementById('contactOverlay').dataset.contactId; if(id) renderContactCard(id, false);
-    }
-  }, err=>console.warn('Playbook not readable:', err.message)));
 
   if(isAdmin){
     const unsub = db.collection('users').onSnapshot(snap=>{
@@ -1192,7 +1054,7 @@ function onDataChanged(){
   renderScheduled = true;
   requestAnimationFrame(()=>{
     renderScheduled = false;
-    renderContacts(); renderAppointments(); renderMessages(); renderTasks(); renderDashboard(); renderLeads(); renderLeadsDue();
+    renderContacts(); renderAppointments(); renderMessages(); renderTasks(); renderDashboard();
   });
 }
 function populateAssigneeDropdowns(){
@@ -1291,7 +1153,6 @@ function switchView(name){
   if(name==='messages') renderMessages();
   if(name==='tasks') renderTasks();
   if(name==='team') renderTeam();
-  if(name==='leads') renderLeads();
 }
 
 /* ============ HELPERS ============ */
@@ -1406,55 +1267,6 @@ function startDictation(targetId, btn){
 }
 
 /* ============ CONTACTS ============ */
-/* ============ CSV IMPORT (Wix Contacts export or any CSV with Name/Email/Phone) ============ */
-function parseCsv(text){
-  const rows=[]; let row=[], f='', q=false;
-  for(let i=0;i<text.length;i++){
-    const ch=text[i];
-    if(q){ if(ch=='"'){ if(text[i+1]=='"'){f+='"';i++;} else q=false; } else f+=ch; }
-    else if(ch=='"') q=true;
-    else if(ch==','){ row.push(f); f=''; }
-    else if(ch=='\n' || ch=='\r'){ if(ch=='\r' && text[i+1]=='\n') i++; row.push(f); rows.push(row); row=[]; f=''; }
-    else f+=ch;
-  }
-  if(f!=='' || row.length){ row.push(f); rows.push(row); }
-  return rows.filter(r=>r.some(c=>c.trim()));
-}
-async function importContactsCsv(input){
-  const msg=document.getElementById('csvImportMsg'); const file=input.files[0]; if(!file) return;
-  try{
-    const rows=parseCsv((await file.text()).replace(/^\uFEFF/,''));
-    const head=rows.shift().map(h=>h.trim().toLowerCase());
-    const col=(...res)=>head.findIndex(h=>res.some(re=>re.test(h)));
-    const iFirst=col(/^first name/), iLast=col(/^last name/), iName=col(/^name$/,/^full name/),
-          iEmail=col(/^email/), iPhone=col(/^phone/), iLabels=col(/^labels?$/), iCompany=col(/company/), iTitle=col(/position|title|occupation/);
-    const val=(r,i)=>i>=0 ? String(r[i]||'').trim() : '';
-    const digits=(x)=>String(x||'').replace(/\D/g,'').slice(-10);
-    const owner=effectiveOwner();
-    const haveEmail=new Set(state.contacts.map(c=>(c.email||'').toLowerCase()).filter(Boolean));
-    const havePhone=new Set(state.contacts.map(c=>digits(c.phone)).filter(x=>x.length==10));
-    let added=0, skipped=0; let batch=db.batch(), n=0; const now=new Date().toISOString();
-    for(const r of rows){
-      const name=(val(r,iName) || [val(r,iFirst),val(r,iLast)].filter(Boolean).join(' ')).trim();
-      const email=val(r,iEmail).toLowerCase(), phone=val(r,iPhone);
-      if(!name && !email){ skipped++; continue; }
-      if((email && haveEmail.has(email)) || (digits(phone).length==10 && havePhone.has(digits(phone)))){ skipped++; continue; }
-      const labels=val(r,iLabels);
-      batch.set(db.collection('contacts').doc(), {
-        name: name || email, phone, email, occupation: [val(r,iTitle), val(r,iCompany)].filter(Boolean).join(' @ '),
-        marital:'', housing:'', children:'', age:'', dob:'', timezone:'PST',
-        notes: 'Imported ' + now.slice(0,10) + ' from ' + file.name + (labels ? ' (labels: ' + labels + ')' : '') + '. No Find Your Path submission; personal outreach only.',
-        source:'csv-import', ownerId: owner.uid, ownerName: owner.name, createdAt: now
-      });
-      if(email) haveEmail.add(email); if(digits(phone).length==10) havePhone.add(digits(phone));
-      added++; if(++n==400){ await batch.commit(); batch=db.batch(); n=0; }
-    }
-    if(n) await batch.commit();
-    msg.textContent = 'Imported ' + added + ' contact(s), skipped ' + skipped + ' duplicate/blank row(s).';
-  }catch(err){ msg.textContent = 'Import failed: ' + (err.message||err); }
-  input.value='';
-}
-
 async function addContact(e){
   e.preventDefault();
   const dob = document.getElementById('c_dob').value;
@@ -1577,26 +1389,12 @@ function renderContacts(){
         <td onclick="openContactCard('${c.id}')">${escapeHtml(c.timezone)}</td>
         <td onclick="openContactCard('${c.id}')">${escapeHtml(c.occupation)}</td>
         <td style="${isAdmin?'':'display:none;'}">${escapeHtml(c.ownerName||'')}</td>
-        <td><button class="btn small" onclick="event.stopPropagation();quickTouch('${c.name.replace(/'/g,"\\'")}')" title="Log a touch right now, no typing">Touch</button> <button class="btn secondary small" onclick="event.stopPropagation();openEmail('${c.id}')" title="Compose email">Email</button></td>
+        <td><button class="btn small" onclick="event.stopPropagation();quickTouch('${c.name.replace(/'/g,"\\'")}')" title="Log a touch right now, no typing">Touch</button></td>
       </tr>`).join('');
   }
-  renderContactCards(filtered);
   renderDatalists();
   renderSourceBreakdown();
   updateStat();
-}
-function getDirMode(){ try{ return localStorage.getItem('dirMode') || 'cards'; }catch(e){ return 'cards'; } }
-function setDirMode(m){ try{ localStorage.setItem('dirMode', m); }catch(e){} renderContacts(); }
-function renderContactCards(filtered){
-  const mode = getDirMode();
-  document.querySelectorAll('#dirToggle button').forEach(b=>b.classList.toggle('active', b.dataset.m===mode));
-  document.getElementById('contactCards').style.display = mode==='cards' ? '' : 'none';
-  document.getElementById('contactTableWrap').style.display = mode==='table' ? '' : 'none';
-  if(mode!=='cards') return;
-  const msgs = scopedMessages(), appts = scopedAppointments(), tasks = scopedTasks();
-  document.getElementById('contactCards').innerHTML = filtered.length
-    ? filtered.map(c=>buildBoxCard(heatFor(c, msgs, appts, tasks))).join('')
-    : '<div class="empty-note">No contacts match.</div>';
 }
 function renderSourceBreakdown(){
   const el = document.getElementById('sourceBreakdown');
@@ -1667,7 +1465,6 @@ function renderContactCard(id, editMode){
         </div>
         <div><label>Occupation</label><input type="text" id="ce_occupation" value="${escapeHtml(c.occupation)}"></div>
         <div><label>Children</label><input type="text" id="ce_children" value="${escapeHtml(c.children)}"></div>
-        <div><label>Products Owned (comma list)</label><input type="text" id="ce_products" value="${escapeHtml(c.products||'')}" placeholder="IUL, Term LB"></div>
         <div><label>Age</label><input type="text" id="ce_age" value="${escapeHtml(c.age)}"></div>
         <div><label>D.O.B.</label><input type="date" id="ce_dob" value="${escapeHtml(c.dob)}" oninput="const a=calcAgeFromDob(this.value); if(a!=='') document.getElementById('ce_age').value=a;"></div>
         <div><label>Time Zone</label>
@@ -1712,11 +1509,6 @@ function renderContactCard(id, editMode){
       <div><label>Source</label><input type="text" value="${escapeHtml(source)}" readonly></div>
       <div><label>Owner</label><input type="text" value="${escapeHtml(c.ownerName||'')}" readonly></div>
     </div>
-    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-      <button class="btn small" onclick="openEmail('${c.id}')">✉ Email ${escapeHtml((c.name||'').split(' ')[0])}</button>
-      ${c.phone?`<a class="btn secondary small" style="text-decoration:none;" href="tel:${(c.phone||'').replace(/[^\d+]/g,'')}">☎ Call</a><a class="btn secondary small" style="text-decoration:none;" href="sms:${(c.phone||'').replace(/[^\d+]/g,'')}">💬 Text</a>`:''}
-    </div>
-    ${renderPlaybookPanel(c)}
     ${lastTouch.hours>=72 ? `<div class="glance-item" style="border:1px solid #7a1f1f;border-radius:4px;padding:8px 10px;margin-top:10px;"><span class="tag overdue">Going Cold</span> Last touch ${lastTouch.label} ago via ${escapeHtml(lastTouch.channel)}.</div>` : ''}
     ${nextReminder ? `<div class="glance-item" style="border:1px solid var(--gold);border-radius:4px;padding:8px 10px;margin-top:10px;background:#fffaf0;">
       <span class="tag agenda">🔔 Next Follow-Up</span> ${formatDueDisplay(nextReminder)}
@@ -1755,30 +1547,30 @@ function renderContactCard(id, editMode){
   `;
 }
 async function saveContactEdits(id, btn){
-  const dob = document.getElementById('ce_dob').value;
-  const typedAge = document.getElementById('ce_age').value.trim();
-  const updates = {
-    phone: document.getElementById('ce_phone').value.trim(),
-    email: document.getElementById('ce_email').value.trim(),
-    marital: document.getElementById('ce_marital').value,
-    housing: document.getElementById('ce_housing').value,
-    occupation: document.getElementById('ce_occupation').value.trim(),
-    children: document.getElementById('ce_children').value.trim(),
-    products: (document.getElementById('ce_products')?.value || '').trim(),
-    age: dob ? (calcAgeFromDob(dob) || typedAge) : typedAge,
-    dob: dob,
-    timezone: document.getElementById('ce_timezone').value,
-    notes: document.getElementById('ce_notes').value.trim()
-  };
-  btn.disabled = true;
-  btn.textContent = 'Saving…';
   try{
+    if(!id){ alert('Could not identify this contact — please close the card and reopen it.'); return; }
+    const field = fid => { const el = document.getElementById(fid); return el ? el.value : ''; };
+    const dob = field('ce_dob');
+    const typedAge = field('ce_age').trim();
+    const updates = {
+      phone: field('ce_phone').trim(),
+      email: field('ce_email').trim(),
+      marital: field('ce_marital'),
+      housing: field('ce_housing'),
+      occupation: field('ce_occupation').trim(),
+      children: field('ce_children').trim(),
+      age: dob ? (calcAgeFromDob(dob) || typedAge) : typedAge,
+      dob: dob,
+      timezone: field('ce_timezone'),
+      notes: field('ce_notes').trim()
+    };
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
     await db.collection('contacts').doc(id).update(updates);
     renderContactCard(id, false);
   }catch(err){
     alert('Could not save: ' + err.message);
-    btn.disabled = false;
-    btn.textContent = 'Save Changes';
+    if(btn){ btn.disabled = false; btn.textContent = 'Save Changes'; }
   }
 }
 function closeContactCard(){
@@ -1986,7 +1778,6 @@ function renderTasks(){
 
 /* ============ TEAM PANEL (admin only — members see a note instead) ============ */
 function renderTeam(){
-  renderPlaybookEditor();
   const tbody = document.getElementById('teamTableBody');
   if(!state.currentUser) return;
   if(state.currentUser.role !== 'admin'){
@@ -2100,7 +1891,6 @@ function renderDashboard(){
     : state.currentUser.name;
   document.getElementById('welcomeTitle').textContent = 'Welcome, ' + viewingName;
   renderColdList();
-  renderHotBoard();
   const tasks = scopedTasks();
   const appointments = scopedAppointments();
   const messages = scopedMessages();
@@ -2144,399 +1934,6 @@ function renderDashboard(){
 
   updateStat();
 }
-/* ============ HOT BOARD (heat scoring) ============ */
-let hotFilter = 'active';
-function setHotFilter(f){
-  hotFilter = f;
-  document.querySelectorAll('#hotFilters button').forEach(b=>b.classList.toggle('active', b.dataset.f===f));
-  renderHotBoard();
-}
-function heatFor(c, msgs, appts, tasks){
-  const n = (c.name||'').toLowerCase();
-  const my = msgs.filter(m=>m.contact && m.contact.toLowerCase()===n);
-  const why = []; let score = 0;
-  const today = new Date(); today.setHours(0,0,0,0);
-  const in7 = new Date(today.getTime()+7*864e5);
-  const appt = appts.filter(a=>a.client && a.client.toLowerCase()===n && a.date && new Date(a.date)>=today)
-    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
-  if(appt){ const soon = new Date(appt.date)<=in7; score += soon?45:20; why.push('📅 Appt '+appt.date.slice(5)); }
-  const open = tasks.filter(t=>!t.done && t.contactName && t.contactName.toLowerCase()===n);
-  const overdue = open.filter(t=>isOverdue(t.due,t.done));
-  if(overdue.length){ score += 30; why.push('⏰ '+overdue.length+' overdue'); }
-  else if(open.length){ score += 10; why.push('🔔 follow-up set'); }
-  const age = lastMessageAge(c);
-  if(age.hours>=0){
-    if(age.hours<24){ score += 25; why.push('💬 '+age.label+' ago'); }
-    else if(age.hours<72){ score += 15; why.push('💬 '+age.label+' ago'); }
-    else { why.push('🧊 '+age.label+' silent'); }
-  }
-  const recent = my.filter(m=> Date.now()-new Date(m.ts).getTime() < 14*864e5).length;
-  if(recent){ score += Math.min(recent*5, 20); if(recent>2) why.push(recent+' touches/14d'); }
-  if(my.some(m=>m.agenda) || open.some(t=>t.agenda)){ score += 15; why.push('★ Agenda'); }
-  const st = pbStage(c); if(st && st.heat){ score += st.heat; why.push('◆ '+st.label); }
-  score = Math.min(score, 100);
-  let lane = score>=50 ? 'hot' : score>=20 ? 'warm' : (age.hours>=72 ? 'cool' : null);
-  return {c, score, why, lane, age};
-}
-function initials(name){
-  const parts = (name||'?').trim().split(/\s+/);
-  return ((parts[0]||'')[0]||'') + (parts.length>1 ? parts[parts.length-1][0] : '');
-}
-function buildBoxCard(x){
-  const c = x.c, tel = (c.phone||'').replace(/[^\d+]/g,'');
-  const nm = JSON.stringify(c.name||'').replace(/"/g,'&quot;');
-  const badge = x.why.some(w=>w.startsWith('⏰')) ? '<div class="box-badge">⚠ OVERDUE</div>'
-              : x.why.some(w=>w.startsWith('📅')) ? '<div class="box-badge appt">📅 APPT</div>' : '';
-  const sub = [c.occupation, x.age && x.age.hours>=0 ? x.age.label+' ago' : ''].filter(Boolean).join(' | ');
-  return `<div class="box-card ${x.lane||''}" onclick="openContactCard('${c.id}')" title="${escapeHtml(x.why.join('  •  '))}">
-    ${badge}
-    <div class="box-card-top">
-      ${x.lane ? `<div class="box-score">${x.score}</div>` : ''}
-      <div class="box-icon"><div class="box-led"></div><div class="box-diamond">${escapeHtml(initials(c.name).toUpperCase())}</div></div>
-    </div>
-    <div class="box-card-body"><div class="bc-name">${escapeHtml(c.name)}</div><div class="bc-sub">${escapeHtml(sub)}</div></div>
-    <div class="box-actions" onclick="event.stopPropagation()">
-      <a href="tel:${tel}" class="${tel?'':'disabled'}" onclick="quickTouch(${nm},'Call')">Call</a>
-      <a href="sms:${tel}" class="${tel?'':'disabled'}" onclick="quickTouch(${nm},'Text')">Text</a>
-      <button class="${c.email?'':'disabled'}" onclick="openEmail('${c.id}')">Email</button>
-    </div>
-  </div>`;
-}
-function renderHotBoard(){
-  const grid = document.getElementById('hotGrid'); if(!grid) return;
-  const msgs = scopedMessages(), appts = scopedAppointments(), tasks = scopedTasks();
-  const all = scopedContacts().map(c=>heatFor(c, msgs, appts, tasks)).filter(x=>x.lane);
-  const cnt = l=>all.filter(x=>x.lane===l).length;
-  document.getElementById('hotCntAll').textContent = '('+all.length+')';
-  document.getElementById('hotCntHot').textContent = '('+cnt('hot')+')';
-  document.getElementById('hotCntWarm').textContent = '('+cnt('warm')+')';
-  document.getElementById('hotCntCool').textContent = '('+cnt('cool')+')';
-  const rank = {hot:0, warm:1, cool:2};
-  const list = (hotFilter==='active' ? all : all.filter(x=>x.lane===hotFilter))
-    .sort((a,b)=> rank[a.lane]-rank[b.lane] || (a.lane==='cool' ? b.age.hours-a.age.hours : b.score-a.score));
-  grid.innerHTML = list.length ? list.map(buildBoxCard).join('')
-    : '<div class="empty-note" style="color:#888;">Nothing here yet — log a touch or book an appointment.</div>';
-}
-
-/* ============ PLAYBOOK (GFI process, stored in Firestore) ============ */
-function pbStages(){ return (state.playbook && state.playbook.stages) || []; }
-function pbStage(c){ return pbStages().find(s=>s.id===c.stage) || null; }
-function contactAgeNum(c){
-  if(c.dob){ const a = calcAgeFromDob(c.dob); if(a) return parseInt(a,10); }
-  const m = String(c.age||'').match(/\d+/); return m ? parseInt(m[0],10) : null;
-}
-function productList(c){ return String(c.products||'').split(',').map(x=>x.trim()).filter(Boolean); }
-function pbMatch(cond, c){
-  if(!cond) return true;
-  if(cond.anyOf) return cond.anyOf.some(x=>pbMatch(x, c));
-  const age = contactAgeNum(c);
-  if('childrenPresent' in cond){ const has = !!String(c.children||'').trim() && !/^(0|no|none|n\/a)$/i.test(String(c.children).trim()); if(has!==cond.childrenPresent) return false; }
-  if(cond.housing && c.housing!==cond.housing) return false;
-  if(cond.marital && c.marital!==cond.marital) return false;
-  if(cond.ageMin!=null && (age==null || age<cond.ageMin)) return false;
-  if(cond.ageMax!=null && (age==null || age>cond.ageMax)) return false;
-  if(cond.stageIn && !cond.stageIn.includes(c.stage)) return false;
-  if(cond.productsLessThan!=null && productList(c).length>=cond.productsLessThan) return false;
-  return true;
-}
-function pbOpportunities(c){
-  if(!state.playbook) return [];
-  const owned = productList(c).map(x=>x.toLowerCase());
-  return (state.playbook.opportunities||[]).filter(o=>pbMatch(o.if, c) && !owned.some(p=>o.product.toLowerCase().includes(p)));
-}
-function nextApptFor(c){
-  const today = new Date(); today.setHours(0,0,0,0);
-  return scopedAppointments().filter(a=>a.client && a.client.toLowerCase()===(c.name||'').toLowerCase() && a.date && new Date(a.date)>=today)
-    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
-}
-function fillTpl(str, c){
-  const appt = nextApptFor(c);
-  return String(str||'').replace(/\{first\}/g, (c.name||'').split(' ')[0])
-    .replace(/\{appt\}/g, appt ? 'on '+appt.date+(appt.time?' at '+appt.time:'') : 'soon')
-    .replace(/\{zoom\}/g, (state.playbook && state.playbook.zoom) || '');
-}
-function renderPlaybookPanel(c){
-  if(!state.playbook) return '';
-  const st = pbStage(c), opps = pbOpportunities(c);
-  const tel = (c.phone||'').replace(/[^\d+]/g,'');
-  const txt = st && st.text && state.playbook.templates[st.text];
-  return `<div class="pb-panel">
-    <h4>Pipeline Stage</h4>
-    <select onchange="setStage('${c.id}', this.value, this)">
-      <option value="">— Not set —</option>
-      ${pbStages().map(s=>`<option value="${s.id}" ${c.stage===s.id?'selected':''}>${escapeHtml(s.label)}</option>`).join('')}
-    </select>
-    ${st ? `<div class="pb-next"><b>Next:</b> ${escapeHtml(st.nextAction||'')}</div>
-      ${st.checklist && st.checklist.length ? `<ul class="pb-list">${st.checklist.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-        ${st.email ? `<button class="btn small" onclick="openEmail('${c.id}','${st.email}')">✉ Stage Email</button>` : ''}
-        ${txt && tel ? `<a class="btn secondary small" style="text-decoration:none;" href="sms:${tel}?&body=${encodeURIComponent(fillTpl(txt.body, c))}" onclick="quickTouch(${JSON.stringify(c.name).replace(/"/g,'&quot;')},'Text')">💬 Stage Text</a>` : ''}
-      </div>` : ''}
-    ${opps.length ? `<h4 style="margin-top:12px;">Opportunities</h4>${opps.map(o=>`<div class="pb-opp"><b>${escapeHtml(o.product)}</b> — ${escapeHtml(o.why)}</div>`).join('')}` : ''}
-  </div>`;
-}
-async function setStage(contactId, stageId, sel){
-  const c = state.contacts.find(x=>x.id===contactId); if(!c) return;
-  const st = pbStages().find(s=>s.id===stageId);
-  const owner = effectiveOwner();
-  if(sel) sel.disabled = true;
-  try{
-    const jobs = [db.collection('contacts').doc(contactId).update({stage: stageId || '', stageAt: new Date().toISOString()})];
-    (st && st.followUpDays || []).forEach(n=>{
-      const d = new Date(Date.now()+n*864e5);
-      const due = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-      jobs.push(db.collection('tasks').add({
-        title: st.label+' (day '+n+'): '+c.name, assignee: owner.uid, assigneeName: owner.name,
-        priority: st.heat>=30 ? 'High' : 'Medium', category:'Keep/Other', contactName: c.name, due, dueTime:'', dueTimezone:'PST',
-        agenda: st.heat>=30, done:false, isReminder:true, ownerId: owner.uid, ownerName: owner.name
-      }));
-    });
-    await Promise.all(jobs);
-  }catch(err){ alert('Could not update stage: ' + err.message); }
-  if(sel) sel.disabled = false;
-}
-/* Admin playbook editor */
-function renderPlaybookEditor(){
-  const box = document.getElementById('playbookAdmin'); if(!box) return;
-  const isAdmin = state.currentUser && state.currentUser.role==='admin';
-  box.style.display = isAdmin ? '' : 'none';
-  const ta = document.getElementById('pb_json');
-  if(isAdmin && ta && !ta.value && state.playbook) ta.value = JSON.stringify(state.playbook, null, 2);
-  const st = document.getElementById('pb_status');
-  if(st) st.textContent = state.playbook ? ('Loaded: v'+(state.playbook.version||'?')+' · '+pbStages().length+' stages · '+Object.keys(state.playbook.templates||{}).length+' templates') : 'No playbook saved yet.';
-}
-async function savePlaybook(btn){
-  const raw = document.getElementById('pb_json').value;
-  let obj;
-  try{ obj = JSON.parse(raw); }catch(e){ alert('Invalid JSON: ' + e.message); return; }
-  if(!Array.isArray(obj.stages) || !obj.templates){ alert('Playbook needs "stages" (array) and "templates" (object).'); return; }
-  const missing = [];
-  obj.stages.forEach(s=>['email','text'].forEach(k=>{ if(s[k] && !obj.templates[s[k]]) missing.push(s.id+'.'+k+' → '+s[k]); }));
-  if(missing.length){ alert('Stages point to templates that do not exist:\n' + missing.join('\n')); return; }
-  btn.disabled = true; btn.textContent = 'Saving…';
-  try{
-    await db.collection('playbook').doc('main').set({ json: JSON.stringify(obj), updatedAt: new Date().toISOString(), updatedBy: state.currentUser.email || state.currentUser.uid });
-    btn.textContent = 'Saved ✓';
-  }catch(err){ alert('Save failed: ' + err.message + '\n\nCheck the Firestore rule for /playbook.'); btn.textContent = 'Save Playbook'; }
-  btn.disabled = false;
-}
-
-/* ============ DIRECT EMAIL ============ */
-const SEND_AS = 'heritage.protection316@gmail.com';  // Gmail account outreach is sent from
-const EMAIL_SIG = '\n\nAaron Duchane Sr.\n360 Degree Specialist | Heritage Protection Solutions\nCA Lic# 0K48492 · NV Lic# 4135418\nOutside CA or NV? Reach out, I can expand to serve your state.';
-const EMAIL_TEMPLATES = {
-  'Follow-Up': {s:'Following up, {first}', b:'Hi {first},\n\nWanted to circle back on our last conversation. Do you have 15 minutes this week to finish what we started? I can work around your schedule.'},
-  'Re-Engage': {s:'Still on your list, {first}?', b:'Hi {first},\n\nIt\'s been a little while — I know life gets busy. Most families I work with say protecting their income and home is "on the list." If that\'s you, let\'s knock out a quick 15-minute review. What day works?'},
-  'Appt Confirm': {s:'Confirming our appointment', b:'Hi {first},\n\nLooking forward to our meeting {appt}. Reply here if anything changes and I\'ll adjust.'},
-  'Intro': {s:'Quick intro — Aaron Duchane', b:'Hi {first},\n\nGreat connecting. I help families protect their income, mortgage, and retirement — and set up estate plans so nothing falls through the cracks. Open to a short call to see if any of it fits?'},
-  'Blank': {s:'', b:''}
-};
-let emailCtx = null;
-function emailTemplates(){
-  if(state.playbook && state.playbook.templates){
-    const out = {};
-    Object.entries(state.playbook.templates).forEach(([k,t])=>{ if((t.channel||'email')==='email') out[k] = {label:t.label||k, s:t.subject||'', b:t.body||''}; });
-    out.Blank = {label:'Blank', s:'', b:''};
-    return out;
-  }
-  const out = {}; Object.entries(EMAIL_TEMPLATES).forEach(([k,t])=>out[k]={label:k, s:t.s, b:t.b}); return out;
-}
-function emailSig(){ return (state.playbook && state.playbook.signature) || EMAIL_SIG; }
-function openEmail(contactId, tplKey){
-  const c = state.contacts.find(x=>x.id===contactId);
-  if(!c) return;
-  emailCtx = c;
-  document.getElementById('emailTitle').textContent = 'Email — ' + c.name;
-  document.getElementById('em_to').value = c.email || '';
-  const T = emailTemplates();
-  document.getElementById('tplRow').innerHTML = Object.entries(T).map(([k,t])=>`<button data-t="${k}" onclick="applyTemplate('${k}')">${escapeHtml(t.label)}</button>`).join('');
-  const st = pbStage(c), age = lastMessageAge(c);
-  const pick = (tplKey && T[tplKey]) ? tplKey
-    : (st && st.email && T[st.email]) ? st.email
-    : state.playbook ? (age.hours>=72 && T.reengage ? 'reengage' : Object.keys(T)[0])
-    : (age.hours>=72 ? 'Re-Engage' : age.hours<0 ? 'Intro' : 'Follow-Up');
-  applyTemplate(pick);
-  document.getElementById('emailOverlay').classList.add('active');
-}
-function applyTemplate(k){
-  const c = emailCtx, t = emailTemplates()[k];
-  if(!t) return;
-  document.getElementById('em_subject').value = fillTpl(t.s, c);
-  document.getElementById('em_body').value = k==='Blank' ? emailSig().trimStart() : fillTpl(t.b, c) + emailSig();
-  document.querySelectorAll('#tplRow button').forEach(b=>b.classList.toggle('active', b.dataset.t===k));
-}
-function closeEmail(){ document.getElementById('emailOverlay').classList.remove('active'); emailCtx = null; }
-async function sendEmail(mode, btn){
-  const c = emailCtx; if(!c) return;
-  const to = document.getElementById('em_to').value.trim();
-  const su = document.getElementById('em_subject').value.trim();
-  const body = document.getElementById('em_body').value;
-  if(!to){ alert('Add an email address.'); return; }
-  const url = mode==='gmail'
-    ? 'https://mail.google.com/mail/?authuser='+encodeURIComponent(SEND_AS)+'&view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body)
-    : 'mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
-  if(mode==='gmail') window.open(url, '_blank'); else window.location.href = url;
-  const owner = effectiveOwner();
-  btn.disabled = true;
-  try{
-    const jobs = [db.collection('messages').add({
-      contact: c.name, channel: 'Email',
-      content: 'Subject: ' + su + ' — ' + body.split('\n\nAaron Duchane')[0].slice(0, 280),
-      agenda: false, ts: new Date().toISOString(), ownerId: owner.uid
-    })];
-    if(!c.email && to) jobs.push(db.collection('contacts').doc(c.id).update({email: to}));
-    if(document.getElementById('em_followup').checked){
-      const d = new Date(Date.now()+3*864e5);
-      const due = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-      jobs.push(db.collection('tasks').add({
-        title:'Follow up on email with ' + c.name, assignee: owner.uid, assigneeName: owner.name,
-        priority:'Medium', category:'Keep/Other', contactName: c.name, due, dueTime:'', dueTimezone:'PST',
-        agenda:false, done:false, isReminder:true, ownerId: owner.uid, ownerName: owner.name
-      }));
-    }
-    await Promise.all(jobs);
-    closeEmail();
-  }catch(err){ alert('Draft opened, but logging failed: ' + err.message); }
-  btn.disabled = false;
-}
-document.getElementById('emailOverlay').addEventListener('click', e=>{ if(e.target.id==='emailOverlay') closeEmail(); });
-
-/* ============ WEBSITE LEADS (Wix "Find Your Path") ============ */
-// Sequence days after capture. Status 'active' leads only; Booked / Opted out stop everything.
-const LEAD_LINKS = {
-  client: 'https://calendly.com/aaron-duchane/clarity-session-overview',
-  partner: 'https://calendly.com/aaron-duchane/business-overview'
-};
-const LEAD_LICENSE = 'CA Lic# 0K48492 · NV Lic# 4135418\nOutside CA or NV? Reach out, I can expand to serve your state.';
-const LEAD_OPTOUT = '\n\nP.S. Not the right time? Just reply "stop" and I won\'t email again.';
-const LEAD_SEQ = {
-  client: [
-    {d:1,   s:'Thanks for reaching out, {first}', b:'Hi {first},\n\nThanks for filling out the Find Your Path form. I read your answers personally. When you\'re ready, grab a time that works for you and we\'ll map out what protecting your family looks like:\n{link}'},
-    {d:3,   s:'Quick question, {first}', b:'Hi {first},\n\nOf everything on your list, what\'s the one thing that would give you the most peace of mind if it were handled? A 30-minute Clarity Session is the easiest way to get a straight answer:\n{link}'},
-    {d:7,   s:'Still on your list?', b:'Hi {first},\n\nMost families I talk with say this is "on the list" and life keeps happening. No pressure. If this week works, here\'s my calendar:\n{link}'},
-    {d:30,  s:'Checking in, {first}', b:'Hi {first},\n\nIt\'s been about a month since you reached out. If anything has changed with your family, home, or work, I\'m happy to take a fresh look with you:\n{link}'},
-    {d:182, s:'Six-month check-in', b:'Hi {first},\n\nHalf a year goes fast. New job, new home, new baby, or a birthday that changes rates? Those are the moments worth a quick review:\n{link}'},
-    {d:365, s:'One year later, {first}', b:'Hi {first},\n\nA year ago you started looking into protecting your family. If you\'d still like to get that done, I\'d be glad to help:\n{link}'}
-  ],
-  partner: [
-    {d:1,  s:'Great to connect, {first}', b:'Hi {first},\n\nThanks for raising your hand about partnering. The Business Overview is the quickest way to see how we work together and whether it fits:\n{link}'},
-    {d:7,  s:'Following up on partnering', b:'Hi {first},\n\nWanted to follow up on your interest. Do you have 30 minutes this week or next for the Business Overview?\n{link}'},
-    {d:30, s:'Door\'s still open, {first}', b:'Hi {first},\n\nNo pressure at all. If partnering is still on your mind, my calendar is here whenever you\'re ready:\n{link}'}
-  ]
-};
-function leadName(l){ return ((l.firstName||'')+' '+(l.lastName||'')).trim() || l.email || 'Lead'; }
-function leadCreated(l){ const t = l.createdAt && l.createdAt.toDate ? l.createdAt.toDate() : new Date(l.createdAt||0); return isNaN(t) ? new Date(0) : t; }
-function leadSeq(l){ return LEAD_SEQ[l.path==='partner' ? 'partner' : 'client']; }
-// Highest step whose day has arrived and hasn't been sent. Earlier missed steps are skipped, never batched.
-function leadDueStep(l){
-  if((l.status||'active') !== 'active') return -1;
-  const sent = l.sentSteps || [], age = (Date.now() - leadCreated(l)) / 864e5;
-  let due = -1;
-  leadSeq(l).forEach((st,i)=>{ if(age >= st.d && !sent.includes(i)) due = i; });
-  if(due >= 0 && sent.some(i=>i>due)) return -1;
-  return due;
-}
-function leadNextDate(l){
-  const sent = l.sentSteps || [], last = sent.length ? Math.max(...sent) : -1, nxt = leadSeq(l)[last+1];
-  return nxt ? new Date(leadCreated(l).getTime() + nxt.d*864e5) : null;
-}
-function leadSig(){ const s = emailSig(); return /Lic#/.test(s) ? s : s + '\n' + LEAD_LICENSE; }
-function leadFill(str, l){
-  return String(str||'').replace(/\{first\}/g, l.firstName || 'there')
-    .replace(/\{link\}/g, LEAD_LINKS[l.path==='partner' ? 'partner' : 'client']);
-}
-function renderLeadsDue(){
-  const el = document.getElementById('leadsDueList'); if(!el) return;
-  const due = (state.leads||[]).filter(l=>leadDueStep(l) >= 0);
-  const fresh = (state.leads||[]).filter(l=>(Date.now()-leadCreated(l)) < 864e5 && (l.status||'active')==='active');
-  el.innerHTML = (due.length || fresh.length)
-    ? `<p style="font-size:13px;margin:0 0 8px;"><strong>${due.length}</strong> follow-up${due.length===1?'':'s'} due · <strong>${fresh.length}</strong> new today</p>`
-      + due.slice(0,5).map(l=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #eee;font-size:13px;">
-          <span>${escapeHtml(leadName(l))} <span style="color:#777;">· ${l.path==='partner'?'Partner':'Client'} #${leadDueStep(l)+1}</span></span>
-          <button class="btn small" onclick="emailLead('${l.id}')">Email</button></div>`).join('')
-      + `<button class="btn secondary small" style="margin-top:8px;" onclick="switchView('leads')">Open Leads</button>`
-    : '<p style="font-size:13px;color:#777;">Nothing due. New website leads land here.</p>';
-}
-function renderLeads(){
-  const el = document.getElementById('leadsList'); if(!el) return;
-  const sf = document.getElementById('leadStatusFilter').value, pf = document.getElementById('leadPathFilter').value;
-  let rows = (state.leads||[]).slice().sort((a,b)=>leadCreated(b)-leadCreated(a));
-  if(pf) rows = rows.filter(l=>(l.path||'client')===pf);
-  if(sf==='due') rows = rows.filter(l=>leadDueStep(l) >= 0);
-  else if(sf) rows = rows.filter(l=>(l.status||'active')===sf);
-  if(!rows.length){ el.innerHTML = '<p style="font-size:13px;color:#777;padding:8px 0;">No leads match.</p>'; return; }
-  el.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:13px;">
-    <tr style="text-align:left;border-bottom:2px solid #ddd;"><th>Lead</th><th>Path</th><th>Answers</th><th>Captured</th><th>Sequence</th><th></th></tr>`
-    + rows.map(l=>{
-      const st = l.status||'active', due = leadDueStep(l), seq = leadSeq(l), sent = (l.sentSteps||[]).length;
-      const nx = leadNextDate(l);
-      const seqTxt = st!=='active' ? `<strong>${st==='booked'?'Booked ✓':st==='optout'?'Opted out':'Complete'}</strong>`
-        : due>=0 ? `<strong style="color:#7a1f1f;">Email #${due+1} due</strong>` : nx ? `Next ${nx.toLocaleDateString()}` : 'Complete';
-      const ans = Object.entries(l.answers||{}).map(([k,v])=>`<div><span style="color:#777;">${escapeHtml(k)}:</span> ${escapeHtml(v)}</div>`).join('');
-      return `<tr style="border-bottom:1px solid #eee;vertical-align:top;">
-        <td style="padding:6px 4px;"><strong>${escapeHtml(leadName(l))}</strong><div>${escapeHtml(l.email||'')}</div><div>${escapeHtml(l.phone||'')}</div><div style="color:#777;">${escapeHtml(l.state||'')}</div></td>
-        <td style="padding:6px 4px;">${l.path==='partner'?'Partner':'Client'}</td>
-        <td style="padding:6px 4px;font-size:12px;">${ans}</td>
-        <td style="padding:6px 4px;">${leadCreated(l).toLocaleDateString()}</td>
-        <td style="padding:6px 4px;">${seqTxt}<div style="color:#777;">${sent}/${seq.length} sent</div></td>
-        <td style="padding:6px 4px;white-space:nowrap;">
-          ${st==='active' ? `<button class="btn small" onclick="emailLead('${l.id}')">Email${due>=0?' #'+(due+1):''}</button>
-            <button class="btn secondary small" onclick="setLeadStatus('${l.id}','booked')">Booked</button>
-            <button class="btn secondary small" onclick="setLeadStatus('${l.id}','optout')">Opted out</button>`
-          : `<button class="btn secondary small" onclick="setLeadStatus('${l.id}','active')">Resume</button>`}
-          ${l.phone ? `<a class="btn secondary small" href="tel:${escapeHtml(l.phone)}">Call</a> <a class="btn secondary small" href="sms:${escapeHtml(l.phone)}">Text</a>` : ''}
-          ${l.contactId ? '' : `<button class="btn secondary small" onclick="leadToContact('${l.id}')">+ Contact</button>`}
-        </td></tr>`;
-    }).join('') + '</table>';
-}
-async function emailLead(id){
-  const l = (state.leads||[]).find(x=>x.id===id); if(!l || !l.email) { alert('This lead has no email.'); return; }
-  const seq = leadSeq(l), sent = l.sentSteps || [];
-  let i = leadDueStep(l);
-  if(i < 0){ i = sent.length ? Math.max(...sent)+1 : 0; if(i >= seq.length){ alert('Sequence complete for this lead.'); return; } }
-  const st = seq[i];
-  const body = leadFill(st.b, l) + leadSig() + LEAD_OPTOUT;
-  const url = 'https://mail.google.com/mail/?authuser='+encodeURIComponent(SEND_AS)+'&view=cm&fs=1&to='+encodeURIComponent(l.email)+'&su='+encodeURIComponent(leadFill(st.s, l))+'&body='+encodeURIComponent(body);
-  window.open(url, '_blank');
-  // Mark this step plus any skipped earlier steps so nothing double-sends.
-  const covered = seq.map((_,k)=>k).filter(k=>k<=i);
-  const owner = effectiveOwner();
-  try{
-    await Promise.all([
-      db.collection('leads').doc(id).update({
-        sentSteps: Array.from(new Set(sent.concat(covered))).sort((a,b)=>a-b),
-        lastSentAt: new Date().toISOString(),
-        status: i >= seq.length-1 ? 'done' : 'active'
-      }),
-      db.collection('messages').add({ contact: leadName(l), channel: 'Email',
-        content: 'Lead follow-up #' + (i+1) + ' — ' + leadFill(st.s, l), agenda: false,
-        ts: new Date().toISOString(), ownerId: owner.uid })
-    ]);
-  }catch(err){ alert('Draft opened, but logging failed: ' + err.message); }
-}
-async function setLeadStatus(id, status){
-  const patch = { status, statusAt: new Date().toISOString() };
-  if(status==='booked') patch.bookedAt = patch.statusAt;
-  try{ await db.collection('leads').doc(id).update(patch); }catch(err){ alert('Could not update lead: ' + err.message); }
-}
-async function leadToContact(id){
-  const l = (state.leads||[]).find(x=>x.id===id); if(!l) return;
-  const existing = state.contacts.find(c=>(c.email||'').toLowerCase()===(l.email||'').toLowerCase() && l.email);
-  const owner = effectiveOwner();
-  try{
-    let cid = existing && existing.id;
-    if(!cid){
-      const ref = await db.collection('contacts').add({
-        name: leadName(l), phone: l.phone||'', email: l.email||'', marital:'', housing:'', occupation:'', children:'', age:'', dob:'', timezone:'',
-        notes: 'Website lead (' + (l.path==='partner'?'Partner':'Client') + ' path). ' + Object.entries(l.answers||{}).map(([k,v])=>k+': '+v).join(' | '),
-        ownerId: owner.uid, ownerName: owner.name, createdAt: new Date().toISOString()
-      });
-      cid = ref.id;
-    }
-    await db.collection('leads').doc(id).update({ contactId: cid });
-  }catch(err){ alert('Could not add contact: ' + err.message); }
-}
-
 function jumpToContact(name){
   const c = findContactByName(name);
   switchView('contacts');
