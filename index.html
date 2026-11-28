@@ -1444,6 +1444,8 @@ function renderContactCard(id, editMode){
 
   if(editMode){
     document.getElementById('cardBody').innerHTML = `
+      <div><label>Name</label><input type="text" id="ce_name" value="${escapeHtml(c.name)}"></div>
+      <div class="glance-item" style="font-size:11px;opacity:0.7;margin:4px 0 12px;">Changing the name also relinks every task, appointment, and message already attached to this contact.</div>
       <div class="grid cols-2">
         <div><label>Number</label><input type="tel" id="ce_phone" value="${escapeHtml(c.phone)}"></div>
         <div><label>Email</label><input type="email" id="ce_email" value="${escapeHtml(c.email)}"></div>
@@ -1546,13 +1548,32 @@ function renderContactCard(id, editMode){
     <button class="btn danger small" style="margin-top:18px;" onclick="deleteContact('${c.id}')">Delete Contact</button>
   `;
 }
+async function renameContactEverywhere(oldName, newName){
+  const batch = db.batch();
+  let ops = 0;
+  const collect = async (collName, field) => {
+    const snap = await db.collection(collName).where(field, '==', oldName).get();
+    snap.forEach(doc=>{ batch.update(doc.ref, {[field]: newName}); ops++; });
+  };
+  await Promise.all([
+    collect('tasks', 'contactName'),
+    collect('appointments', 'client'),
+    collect('messages', 'contact')
+  ]);
+  if(ops > 0) await batch.commit();
+}
 async function saveContactEdits(id, btn){
   try{
     if(!id){ alert('Could not identify this contact — please close the card and reopen it.'); return; }
+    const c = state.contacts.find(x=>x.id===id);
+    if(!c){ alert('This contact could not be found — please close the card and reopen it.'); return; }
     const field = fid => { const el = document.getElementById(fid); return el ? el.value : ''; };
+    const newName = field('ce_name').trim();
+    if(!newName){ alert('Name cannot be blank.'); return; }
     const dob = field('ce_dob');
     const typedAge = field('ce_age').trim();
     const updates = {
+      name: newName,
       phone: field('ce_phone').trim(),
       email: field('ce_email').trim(),
       marital: field('ce_marital'),
@@ -1566,6 +1587,8 @@ async function saveContactEdits(id, btn){
     };
     btn.disabled = true;
     btn.textContent = 'Saving…';
+    const renaming = newName !== c.name;
+    if(renaming) await renameContactEverywhere(c.name, newName);
     await db.collection('contacts').doc(id).update(updates);
     renderContactCard(id, false);
   }catch(err){
