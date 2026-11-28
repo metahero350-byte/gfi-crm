@@ -1990,7 +1990,12 @@ let refreshingAfterUpdate = false;
 if('serviceWorker' in navigator){
   window.addEventListener('load', async ()=>{
     try{
-      swRegistration = await navigator.serviceWorker.register('sw.js');
+      // updateViaCache:'none' forces the browser to always fetch sw.js fresh over
+      // the network on every update check, instead of possibly satisfying that
+      // check from its own HTTP cache — which can otherwise make a real, pushed
+      // update invisible (the browser compares a stale cached copy to itself and
+      // decides nothing changed).
+      swRegistration = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
 
       // A worker already waiting (e.g. installed while the app was closed) — surface it now.
       if(swRegistration.waiting){
